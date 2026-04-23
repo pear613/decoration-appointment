@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{currentTab === 0 ? 'active' : ''}}" data-tab="0" bindtap="switchTab">待审核</view>
+    <view class="tab {{currentTab === 1 ? 'active' : ''}}" data-tab="1" bindtap="switchTab">已通过</view>
+    <view class="tab {{currentTab === 2 ? 'active' : ''}}" data-tab="2" bindtap="switchTab">已拒绝</view>
+  </view>
+
+  <view class="merchant-list">
+    <view class="merchant-card" wx:for="{{merchants}}" wx:key="id">
+      <view class="merchant-header">
+        <text class="merchant-name">{{item.merchantName}}</text>
+        <text class="merchant-phone">{{item.phone}}</text>
+      </view>
+      <view class="merchant-info">
+        <text class="info-text">服务地区: {{item.serviceArea}}</text>
+        <text class="info-text">经营年限: {{item.years}}年</text>
+        <text class="info-text">擅长领域: {{item.businessScope}}</text>
+      </view>
+      <view class="merchant-desc">
+        <text>{{item.description}}</text>
+      </view>
+      <view class="merchant-user">
+        <text>申请人: {{item.userName}}</text>
+        <text>申请时间: {{item.createTime}}</text>
+      </view>
+      <view class="action-btns" wx:if="{{currentTab === 0}}">
+        <button class="btn pass" data-id="{{item.id}}" bindtap="passAudit">通过</button>
+        <button class="btn reject" data-id="{{item.id}}" bindtap="rejectAudit">拒绝</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{merchants.length === 0}}">
+    <text>暂无数据</text>
+  </view>
+</view>

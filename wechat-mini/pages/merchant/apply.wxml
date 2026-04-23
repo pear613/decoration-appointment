@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="form">
+    <view class="form-item">
+      <text class="label">商家名称</text>
+      <input class="input" placeholder="请输入商家名称" value="{{formData.merchantName}}" data-field="merchantName" bindinput="onInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">联系电话</text>
+      <input class="input" type="number" placeholder="请输入联系电话" value="{{formData.phone}}" data-field="phone" bindinput="onInput" />
+    </view>
+    
+    <view class="form-item">
+      <text class="label">营业执照号</text>
+      <input class="input" placeholder="请输入营业执照号" value="{{formData.licenseNo}}" data-field="licenseNo" bindinput="onInput" />
+    </view>
+    
+    <view class="form-item">
+      <text class="label">从业年限</text>
+      <input class="input" type="number" placeholder="请输入从业年限" value="{{formData.years}}" data-field="years" bindinput="onInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">擅长领域</text>
+      <input class="input" placeholder="如：木工、泥瓦工、水电等" value="{{formData.businessScope}}" data-field="businessScope" bindinput="onInput" />
+    </view>
+    
+    <view class="form-item">
+      <text class="label">服务区域</text>
+      <input class="input" placeholder="请输入服务区域" value="{{formData.serviceArea}}" data-field="serviceArea" bindinput="onInput" />
+    </view>
+    
+    <view class="form-item">
+      <text class="label">商家简介</text>
+      <textarea class="textarea" placeholder="请输入商家简介" value="{{formData.description}}" data-field="description" bindinput="onInput" />
+    </view>
+  </view>
+  
+  <view class="btn" bindtap="submit">提交申请</view>
+</view>
