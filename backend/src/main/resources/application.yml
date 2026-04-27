@@ -1,0 +1,54 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: decoration-appointment
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/decoration_appointment?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+  # redis 配置已禁用
+  # data:
+  #   redis:
+  #     host: localhost
+  #     port: 6379
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath:mapper/*.xml
+
+logging:
+  level:
+    com.decoration: debug
+
+wechat:
+  appId: your-app-id
+  appSecret: your-app-secret
+  dev-mode: true
+
+jwt:
+  secret: decoration-secret-key-2024
+  expiration: 604800000
+
+baidu:
+  aip:
+    appId: your-app-id
+    apiKey: your-api-key
+    secretKey: your-secret-key
+
+ai:
+  provider: siliconflow
+  siliconflow:
+    api-key: sk-wiujgqrkukvwzizkknpbhsmqqieukbfyughjvhropwjsqtjz
+    base-url: https://api.siliconflow.cn/v1
+    model: deepseek-ai/DeepSeek-V3
