@@ -61,8 +61,10 @@ public class OrderServiceImpl extends ServiceImpl<AppointmentOrderMapper, Appoin
         if (appointmentTime != null) {
             order.setAppointmentTime(appointmentTime);
         }
+        order.setContactPhone(request.getContactPhone());
         order.setRemark(request.getRemark());
         order.setStatus(0);
+        order.setDemandType(request.getMerchantId() == null ? 1 : 0);
         
         this.save(order);
         
@@ -129,7 +131,10 @@ public class OrderServiceImpl extends ServiceImpl<AppointmentOrderMapper, Appoin
             Merchant currentMerchant = merchantMapper.selectOne(merchantWrapper);
             
             if (currentMerchant != null) {
-                wrapper.and(w -> w.ne(AppointmentOrder::getUserId, currentUserId));
+                wrapper.and(w -> w.eq(AppointmentOrder::getMerchantId, currentMerchant.getId())
+                        .or().eq(AppointmentOrder::getMerchantId, 0L)
+                        .or().isNull(AppointmentOrder::getMerchantId));
+                wrapper.ne(AppointmentOrder::getUserId, currentUserId);
             }
         }
         
@@ -137,6 +142,32 @@ public class OrderServiceImpl extends ServiceImpl<AppointmentOrderMapper, Appoin
         
         IPage<AppointmentOrder> result = this.page(orderPage, wrapper);
         
+        return result.convert(this::convertToDTO);
+    }
+
+    @Override
+    public IPage<OrderDTO> getDemands(Page<OrderDTO> page, Long currentUserId) {
+        Page<AppointmentOrder> orderPage = new Page<>(page.getCurrent(), page.getSize());
+        LambdaQueryWrapper<AppointmentOrder> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(AppointmentOrder::getStatus, 0);
+        if (currentUserId != null) {
+            LambdaQueryWrapper<Merchant> merchantWrapper = new LambdaQueryWrapper<>();
+            merchantWrapper.eq(Merchant::getUserId, currentUserId);
+            Merchant currentMerchant = merchantMapper.selectOne(merchantWrapper);
+            if (currentMerchant != null) {
+                wrapper.and(w -> w.eq(AppointmentOrder::getMerchantId, currentMerchant.getId())
+                        .or().eq(AppointmentOrder::getDemandType, 1)
+                        .or().eq(AppointmentOrder::getMerchantId, 0L)
+                        .or().isNull(AppointmentOrder::getMerchantId));
+                wrapper.ne(AppointmentOrder::getUserId, currentUserId);
+            } else {
+                wrapper.and(w -> w.eq(AppointmentOrder::getDemandType, 1).or().eq(AppointmentOrder::getMerchantId, 0L).or().isNull(AppointmentOrder::getMerchantId));
+            }
+        } else {
+            wrapper.and(w -> w.eq(AppointmentOrder::getDemandType, 1).or().eq(AppointmentOrder::getMerchantId, 0L).or().isNull(AppointmentOrder::getMerchantId));
+        }
+        wrapper.orderByDesc(AppointmentOrder::getCreateTime);
+        IPage<AppointmentOrder> result = this.page(orderPage, wrapper);
         return result.convert(this::convertToDTO);
     }
 
@@ -214,7 +245,7 @@ public class OrderServiceImpl extends ServiceImpl<AppointmentOrderMapper, Appoin
         User user = userMapper.selectById(order.getUserId());
         if (user != null) {
             dto.setUserName(user.getNickname());
-            dto.setUserPhone(user.getPhone());
+            dto.setUserPhone(order.getContactPhone() != null && !order.getContactPhone().isEmpty() ? order.getContactPhone() : user.getPhone());
         }
         
         Merchant merchant = merchantMapper.selectById(order.getMerchantId());

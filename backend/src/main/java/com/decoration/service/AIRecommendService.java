@@ -9,9 +9,15 @@ import com.decoration.dto.MerchantDTO;
 import okhttp3.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.util.*;
 import java.util.stream.Collectors;
+
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
+import okhttp3.MediaType;
+import okhttp3.RequestBody;
+import java.util.concurrent.TimeUnit;
 
 @Service
 public class AIRecommendService {
@@ -25,7 +31,11 @@ public class AIRecommendService {
     @Autowired
     private CategoryService categoryService;
 
-    private final OkHttpClient httpClient = new OkHttpClient();
+    private final OkHttpClient httpClient = new OkHttpClient.Builder()
+        .connectTimeout(30, TimeUnit.SECONDS)
+        .readTimeout(60, TimeUnit.SECONDS)
+        .writeTimeout(30, TimeUnit.SECONDS)
+        .build();
 
     public Map<String, Object> getAIRecommendations(Double budgetMin, Double budgetMax, Long categoryId) {
         List<MerchantDTO> allMerchants = merchantService.getAllActiveMerchants();

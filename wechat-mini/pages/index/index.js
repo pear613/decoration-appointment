@@ -89,8 +89,10 @@ Page({
   },
   goToCategory: function(e) {
     var categoryId = e.currentTarget.dataset.categoryId;
+    var categoryName = e.currentTarget.dataset.categoryName;
+    var categoryType = e.currentTarget.dataset.categoryType;
     wx.navigateTo({
-      url: '/pages/merchant/merchant?categoryId=' + categoryId
+      url: '/pages/category/detail?id=' + categoryId + '&name=' + encodeURIComponent(categoryName || '') + '&type=' + categoryType
     });
   },
   goToCreateOrder: function() {
