@@ -1,0 +1,18 @@
+{
+  "setting": {
+    "es6": false,
+    "postcss": false,
+    "minified": false,
+    "uglifyFileName": false,
+    "enhance": false,
+    "packNpmRelationList": [],
+    "useCompilerPlugins": false
+  },
+  "compileType": "miniprogram",
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": []
+  },
+  "appid": "wxfb07e78eb5a31f4d",
+  "editorSetting": {}
+}

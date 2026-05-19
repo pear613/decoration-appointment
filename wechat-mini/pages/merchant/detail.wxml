@@ -1,0 +1,54 @@
+<view class="container" wx:if="{{merchant.id}}">
+  <view class="hero">
+    <view class="merchant-name">{{merchant.merchantName}}</view>
+    <view class="merchant-tags">
+      <text>★ {{merchant.rating || 5.0}}</text>
+      <text>{{merchant.years || 0}}年经验</text>
+      <text>{{merchant.orderCount || 0}}单</text>
+    </view>
+  </view>
+
+  <view class="phone-card">
+    <view>
+      <view class="phone-label">联系电话</view>
+      <view class="phone-number">{{merchant.phone || '暂无电话'}}</view>
+    </view>
+    <button class="call-btn" bindtap="callMerchant">一键拨打</button>
+  </view>
+
+  <view class="info-card">
+    <view class="info-row"><text class="label">服务地区</text><text class="value">{{merchant.serviceArea || '暂无'}}</text></view>
+    <view class="info-row"><text class="label">擅长领域</text><text class="value">{{merchant.businessScope || '暂无'}}</text></view>
+    <view class="info-row"><text class="label">评价数量</text><text class="value">{{merchant.reviewCount || 0}}条</text></view>
+    <view class="info-row"><text class="label">平均成交</text><text class="value">{{merchant.avgPrice || 0}}万元</text></view>
+  </view>
+
+  <view class="desc-card">
+    <view class="section-title">商家简介</view>
+    <view class="desc">{{merchant.description || '商家暂未填写简介'}}</view>
+  </view>
+
+  <view class="review-card">
+    <view class="section-title">用户评价</view>
+    <view class="review-item" wx:for="{{reviews}}" wx:key="id">
+      <view class="review-head">
+        <text class="review-user">{{item.userName || '匿名用户'}}</text>
+        <text class="review-rating">★ {{item.rating || 5}}</text>
+      </view>
+      <view class="review-scores">服务 {{item.serviceScore || 5}} · 质量 {{item.qualityScore || 5}} · 准时 {{item.punctualScore || 5}}</view>
+      <view class="review-content">{{item.content || '用户未填写具体评价'}}</view>
+      <view class="review-images" wx:if="{{item.imageList && item.imageList.length > 0}}">
+        <image class="review-img" wx:for="{{item.imageList}}" wx:for-item="img" wx:key="*this" src="{{img}}" mode="aspectFill" data-src="{{img}}" data-urls="{{item.imageList}}" bindtap="previewReviewImage"></image>
+      </view>
+      <view class="review-reply" wx:if="{{item.reply}}">商家回复：{{item.reply}}</view>
+    </view>
+    <view class="no-review" wx:if="{{reviews.length === 0}}">暂无已通过评价</view>
+  </view>
+
+  <view class="bottom-actions">
+    <button class="contact" bindtap="callMerchant">联系商家</button>
+    <button class="order" bindtap="createOrder">立即预约</button>
+  </view>
+</view>
+
+<view class="empty" wx:elif="{{!loading}}">商家不存在</view>

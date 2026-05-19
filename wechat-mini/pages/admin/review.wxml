@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{currentTab === null ? 'active' : ''}}" data-status="all" bindtap="switchTab">全部</view>
+    <view class="tab {{currentTab === 0 ? 'active' : ''}}" data-status="0" bindtap="switchTab">待审核</view>
+    <view class="tab {{currentTab === 1 ? 'active' : ''}}" data-status="1" bindtap="switchTab">已通过</view>
+    <view class="tab {{currentTab === 2 ? 'active' : ''}}" data-status="2" bindtap="switchTab">已下架</view>
+  </view>
+  <view class="card" wx:for="{{reviews}}" wx:key="id">
+    <view class="card-head">
+      <text>{{item.userName || '用户'}} 评价 {{item.merchantName || '商家'}}</text>
+      <text class="status">{{item.statusName}}</text>
+    </view>
+    <view class="rating">评分：{{item.rating}} 星</view>
+    <view class="content">{{item.content || '无评价内容'}}</view>
+    <view class="reason" wx:if="{{item.auditReason}}">原因：{{item.auditReason}}</view>
+    <view class="actions">
+      <button class="btn pass" data-id="{{item.id}}" bindtap="passReview">通过</button>
+      <button class="btn down" data-id="{{item.id}}" bindtap="downReview">下架</button>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{reviews.length === 0}}">暂无评价</view>
+</view>

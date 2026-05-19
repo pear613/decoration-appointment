@@ -1,0 +1,62 @@
+<view class="container">
+  <view class="progress-timeline">
+    <view class="timeline-item {{index < currentStage ? 'completed' : ''}} {{index === currentStage - 1 ? 'current' : ''}}" wx:for="{{nodes}}" wx:key="id">
+      <view class="timeline-dot">
+        <view class="dot" wx:if="{{item.status === 2}}">✓</view>
+        <view class="dot active" wx:elif="{{item.status === 1}}"></view>
+        <view class="dot" wx:else></view>
+      </view>
+      <view class="timeline-content">
+        <view class="timeline-title">{{item.nodeStageName}}</view>
+        <view class="timeline-status status-{{item.status}}">{{item.statusName}}</view>
+        <view class="timeline-actions" wx:if="{{item.status < 2}}">
+          <button wx:if="{{isMerchant && item.status === 0}}" size="mini" bindtap="startNode" data-id="{{item.id}}">开始</button>
+          <button wx:if="{{isMerchant && item.status === 1}}" size="mini" bindtap="completeNode" data-id="{{item.id}}">重新上传</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" style="margin-top: 40rpx;">
+    <view class="card-title">节点详情</view>
+    <view class="node-detail-list">
+      <view class="detail-item" wx:for="{{nodes}}" wx:key="id">
+        <view class="detail-header">
+          <text class="detail-title">{{item.nodeStageName}}</text>
+          <text class="detail-status status-{{item.status}}">{{item.statusName}}</text>
+        </view>
+        <view class="detail-images" wx:if="{{item.images && item.images.length > 0}}">
+          <image wx:for="{{item.images}}" wx:for-item="img" wx:key="*this" src="{{img}}" mode="aspectFill" class="detail-img"></image>
+        </view>
+        <view class="detail-remark" wx:if="{{item.remark}}">备注：{{item.remark}}</view>
+        <view class="detail-actions">
+          <button wx:if="{{isMerchant && item.status === 0}}" size="mini" bindtap="startNode" data-id="{{item.id}}">开始施工</button>
+          <button wx:if="{{isMerchant && item.status === 1}}" size="mini" bindtap="completeNode" data-id="{{item.id}}">重新上传</button>
+          <button wx:if="{{!isMerchant && item.status === 1}}" size="mini" type="primary" bindtap="verifyNode" data-id="{{item.id}}">确认验收</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="modal-mask" wx:if="{{showUploadModal}}">
+    <view class="modal-content">
+      <view class="modal-title">上传施工照片</view>
+      <view class="upload-area" bindtap="chooseImage">
+        <view wx:if="{{tempImages.length === 0}}" class="upload-placeholder">
+          <text>+</text>
+          <text>点击上传照片</text>
+        </view>
+        <view wx:for="{{tempImages}}" wx:key="*this" class="upload-item">
+          <image src="{{item}}" mode="aspectFill" class="upload-img"></image>
+          <view class="remove-btn" bindtap="removeImage" data-index="{{index}}">×</view>
+        </view>
+      </view>
+      <textarea class="remark-input" placeholder="请输入备注说明" bindinput="onRemarkInput" value="{{remark}}"></textarea>
+      <view class="modal-btns">
+        <button bindtap="cancelUpload">取消</button>
+        <button type="primary" bindtap="confirmStart" wx:if="{{currentNodeStatus === 0}}">提交</button>
+        <button type="primary" bindtap="confirmComplete" wx:if="{{currentNodeStatus === 1}}">重新提交</button>
+      </view>
+    </view>
+  </view>
+</view>

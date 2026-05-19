@@ -1,0 +1,103 @@
+<view class="container">
+  <view class="header">
+    <view class="title">
+      <text class="title-text">装小蜜</text>
+    </view>
+    <view class="subtitle">专业装修服务，约享美好家</view>
+  </view>
+
+  <view class="recommend-section">
+    <view class="recommend-title">智能推荐</view>
+    <view class="recommend-desc">输入预算，AI智能为您匹配最合适的装修商家</view>
+    <view class="budget-input">
+      <view class="input-group">
+        <text class="input-label">预算范围（万元）</text>
+        <view class="input-row">
+          <input class="budget-input-field" type="digit" placeholder="最低" value="{{budgetMin}}" bindinput="onBudgetMinInput" />
+          <text class="input-separator">至</text>
+          <input class="budget-input-field" type="digit" placeholder="最高" value="{{budgetMax}}" bindinput="onBudgetMaxInput" />
+        </view>
+      </view>
+      <button class="recommend-btn" bindtap="getRecommendations" loading="{{isRecommending}}">
+        <text wx:if="{{isRecommending}}">精选中...</text>
+        <text wx:else>开始智能推荐</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">全屋装修</view>
+    <view class="category-grid">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id" wx:if="{{item.categoryType === 1}}" bindtap="goToCategory" data-category-id="{{item.id}}" data-category-name="{{item.categoryName}}" data-category-type="{{item.categoryType}}">
+        <view class="category-icon">🏡</view>
+        <view class="category-name">{{item.categoryName}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">局部装修</view>
+    <view class="category-grid">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id" wx:if="{{item.categoryType === 2}}" bindtap="goToCategory" data-category-id="{{item.id}}" data-category-name="{{item.categoryName}}" data-category-type="{{item.categoryType}}">
+        <view class="category-icon">🔨</view>
+        <view class="category-name">{{item.categoryName}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">品质商家</view>
+    <view class="merchant-list">
+      <view class="merchant-card {{item.status === 1 ? 'active' : ''}}" wx:for="{{merchants}}" wx:key="id" bindtap="goToMerchant" data-id="{{item.id}}">
+        <view class="merchant-info">
+          <view class="merchant-name">{{item.merchantName}}</view>
+          <view class="merchant-desc">{{item.description || '品质装修，服务至上'}}</view>
+          <view class="merchant-meta">
+            <text>⭐ {{item.rating || 5.0}}</text>
+            <text>{{item.years || 1}}年经验</text>
+          </view>
+        </view>
+        <view class="merchant-status {{item.status === 0 ? 'pending' : item.status === 2 ? 'rejected' : ''}}">
+          {{item.status === 1 ? '已认证' : item.status === 0 ? '待审核' : '未认证'}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="create-order-btn" bindtap="goToCreateOrder">+ 创建订单</view>
+
+  <view class="modal {{showRecommend ? 'show' : ''}}" wx:if="{{showRecommend}}">
+    <view class="modal-mask" bindtap="hideRecommend"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">为您推荐</text>
+        <text class="modal-close" bindtap="hideRecommend">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="ai-analysis" wx:if="{{aiAnalysis}}">
+          <text class="ai-label">🤖 AI智能分析</text>
+          <text class="ai-text">{{aiAnalysis}}</text>
+        </view>
+        <view class="recommend-list" wx:if="{{recommendedMerchants.length > 0}}">
+          <view class="recommend-item" wx:for="{{recommendedMerchants}}" wx:key="id" bindtap="goToMerchant" data-id="{{item.id}}">
+            <view class="recommend-rank">{{index + 1}}</view>
+            <view class="recommend-info">
+              <view class="recommend-name">{{item.merchantName}}</view>
+              <view class="recommend-meta">
+                <text>⭐ {{item.rating || 5.0}}</text>
+                <text>{{item.years}}年</text>
+              </view>
+            </view>
+            <view class="recommend-price">
+              <text class="price-label">匹配度</text>
+              <text class="price-value">{{item.matchScore || 0}}%</text>
+            </view>
+          </view>
+        </view>
+        <view class="no-result" wx:else>
+          <text>暂无符合预算的推荐</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

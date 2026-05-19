@@ -1,0 +1,13 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{currentTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-type="1">装修方式</view>
+    <view class="tab {{currentTab === 2 ? 'active' : ''}}" bindtap="switchTab" data-type="2">装修工程</view>
+  </view>
+
+  <view class="category-list">
+    <view class="category-item" wx:for="{{categories}}" wx:key="id">
+      <view class="category-name">{{item.categoryName}}</view>
+      <view class="category-status">{{item.statusName}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="hero">
+    <view class="icon">{{detail.icon}}</view>
+    <view>
+      <view class="title">{{name}}</view>
+      <view class="subtitle">{{detail.subtitle}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">项目介绍</view>
+    <view class="desc">{{detail.desc}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">服务重点</view>
+    <view class="point" wx:for="{{detail.points}}" wx:key="*this">
+      <text class="dot">✓</text>
+      <text>{{item}}</text>
+    </view>
+  </view>
+
+  <view class="tip-card">
+    <view class="tip-title">装修建议</view>
+    <view class="tip-text">{{detail.tips}}</view>
+  </view>
+
+  <view class="actions">
+    <button class="secondary" bindtap="goToMerchants">查看商家</button>
+    <button class="primary" bindtap="goToCreateOrder">发布需求</button>
+  </view>
+</view>

@@ -1,0 +1,72 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/user/user",
+    "pages/merchant/merchant",
+    "pages/merchant/apply",
+    "pages/merchant/info",
+    "pages/merchant/detail",
+    "pages/admin/user",
+    "pages/admin/merchant",
+    "pages/admin/review",
+    "pages/admin/category",
+    "pages/category/category",
+    "pages/category/detail",
+    "pages/order/order",
+    "pages/order/create",
+    "pages/order/detail",
+    "pages/construction/construction",
+    "pages/review/review",
+    "pages/stats/stats",
+    "pages/merchant-order/merchant-order",
+    "pages/address/address",
+    "pages/address/edit"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1a1a2e",
+    "navigationBarTitleText": "装小蜜",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f8f9fa",
+    "enablePullDownRefresh": true
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1677ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home_active.png"
+      },
+      {
+        "pagePath": "pages/merchant/merchant",
+        "text": "商家",
+        "iconPath": "images/store.png",
+        "selectedIconPath": "images/store_active.png"
+      },
+      {
+        "pagePath": "pages/order/order",
+        "text": "订单",
+        "iconPath": "images/order.png",
+        "selectedIconPath": "images/order_active.png"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "我的",
+        "iconPath": "images/user.png",
+        "selectedIconPath": "images/user_active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于预约服务定位"
+    }
+  },
+  "requiredBackgroundModes": ["audio", "location"],
+  "usingComponents": {}
+}

@@ -1,0 +1,267 @@
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 20rpx;
+}
+
+.progress-timeline {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 40rpx 30rpx;
+}
+
+.timeline-item {
+  display: flex;
+  position: relative;
+  padding-bottom: 40rpx;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 20rpx;
+  top: 40rpx;
+  bottom: 0;
+  width: 2rpx;
+  background: #e5e5e5;
+}
+
+.timeline-item:last-child::before {
+  display: none;
+}
+
+.timeline-item.completed::before {
+  background: #52c41a;
+}
+
+.timeline-dot {
+  margin-right: 30rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.dot {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #fff;
+}
+
+.dot.active {
+  background: #1890ff;
+  animation: pulse 1.5s infinite;
+}
+
+.timeline-item.completed .dot {
+  background: #52c41a;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.timeline-content {
+  flex: 1;
+}
+
+.timeline-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.timeline-status {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.timeline-status.status-0 { color: #999; }
+.timeline-status.status-1 { color: #1890ff; }
+.timeline-status.status-2 { color: #52c41a; }
+
+.timeline-actions {
+  margin-top: 16rpx;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.node-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+.detail-item {
+  padding: 24rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.detail-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.detail-status {
+  font-size: 26rpx;
+}
+
+.detail-status.status-0 { color: #999; }
+.detail-status.status-1 { color: #1890ff; }
+.detail-status.status-2 { color: #52c41a; }
+
+.detail-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.detail-img {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 8rpx;
+}
+
+.detail-remark {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20rpx;
+}
+
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-content {
+  background: #fff;
+  width: 80%;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.upload-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  min-height: 200rpx;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.upload-placeholder {
+  width: 150rpx;
+  height: 150rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #e5e5e5;
+  border-radius: 8rpx;
+  color: #999;
+  font-size: 40rpx;
+}
+
+.upload-placeholder text:last-child {
+  font-size: 22rpx;
+}
+
+.upload-item {
+  position: relative;
+  width: 150rpx;
+  height: 150rpx;
+}
+
+.upload-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 8rpx;
+}
+
+.remove-btn {
+  position: absolute;
+  top: -10rpx;
+  right: -10rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: #f44336;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+}
+
+.remark-input {
+  width: 100%;
+  height: 150rpx;
+  border: 1rpx solid #e5e5e5;
+  border-radius: 8rpx;
+  padding: 16rpx;
+  margin: 20rpx 0;
+  box-sizing: border-box;
+}
+
+.modal-btns {
+  display: flex;
+  gap: 20rpx;
+}
+
+.modal-btns button {
+  flex: 1;
+}

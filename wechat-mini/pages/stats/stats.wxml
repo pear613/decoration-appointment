@@ -1,0 +1,55 @@
+<view class="container">
+  <view class="stats-grid">
+    <view class="stats-card">
+      <view class="stats-value">{{overview.totalUsers}}</view>
+      <view class="stats-label">用户总数</view>
+    </view>
+    <view class="stats-card">
+      <view class="stats-value">{{overview.totalMerchants}}</view>
+      <view class="stats-label">商家总数</view>
+    </view>
+    <view class="stats-card">
+      <view class="stats-value">{{overview.totalOrders}}</view>
+      <view class="stats-label">订单总数</view>
+    </view>
+    <view class="stats-card">
+      <view class="stats-value">{{overview.avgRating}}</view>
+      <view class="stats-label">平均评分</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">订单趋势</view>
+    <view class="trend-list">
+      <view class="trend-item" wx:for="{{overview.orderTrend}}" wx:key="name">
+        <text class="trend-date">{{item.name}}</text>
+        <view class="trend-bar" style="width: {{item.value * 10}}rpx"></view>
+        <text class="trend-value">{{item.value}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">品类分布</view>
+    <view class="category-list">
+      <view class="category-item" wx:for="{{overview.categoryStats}}" wx:key="name">
+        <text class="category-name">{{item.name}}</text>
+        <text class="category-value">{{item.value}}单</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">订单状态</view>
+    <view class="status-grid">
+      <view class="status-item">
+        <text class="status-value">{{overview.pendingOrders}}</text>
+        <text class="status-label">待接单</text>
+      </view>
+      <view class="status-item">
+        <text class="status-value">{{overview.completedOrders}}</text>
+        <text class="status-label">已完成</text>
+      </view>
+    </view>
+  </view>
+</view>

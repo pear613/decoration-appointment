@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="form-group">
+    <view class="form-item">
+      <text class="label">收货人</text>
+      <input class="input" placeholder="请输入收货人姓名" value="{{name}}" bindinput="onNameInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">联系电话</text>
+      <input class="input" type="number" placeholder="请输入联系电话" value="{{phone}}" bindinput="onPhoneInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">省份</text>
+      <input class="input" placeholder="请输入省份" value="{{province}}" bindinput="onProvinceInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">城市</text>
+      <input class="input" placeholder="请输入城市" value="{{city}}" bindinput="onCityInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">区县</text>
+      <input class="input" placeholder="请输入区县" value="{{district}}" bindinput="onDistrictInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">详细地址</text>
+      <input class="input" placeholder="请输入详细地址" value="{{detailAddress}}" bindinput="onDetailInput" />
+    </view>
+    <view class="form-item switch-item">
+      <text class="label">设为默认</text>
+      <switch checked="{{isDefault === 1}}" bindchange="onDefaultChange" color="#1890ff" />
+    </view>
+  </view>
+
+  <view class="save-btn" bindtap="save">
+    保存
+  </view>
+</view>

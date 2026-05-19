@@ -1,0 +1,108 @@
+<view class="container" style="padding: 20rpx;">
+  <view class="card">
+    <view class="form-item">
+      <view class="label">选择商家</view>
+      <picker range="{{merchants}}" range-key="merchantName" bindchange="onMerchantChange">
+        <view class="picker">
+          {{selectedMerchant ? selectedMerchant.merchantName : '不指定商家，发布公开需求'}}
+        </view>
+      </picker>
+      <view class="phone-tip">不选商家时，需求会进入商家端“需求大厅”，商家可查看后联系你。</view>
+    </view>
+
+    <view class="form-item">
+      <view class="label">选择品类</view>
+      <picker range="{{categories}}" range-key="categoryName" bindchange="onCategoryChange">
+        <view class="picker">
+          {{selectedCategory ? selectedCategory.categoryName : '请选择品类'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <view class="label">房屋地址</view>
+      <picker wx:if="{{addresses.length > 0}}" range="{{addresses}}" range-key="fullAddress" bindchange="onAddressChange">
+        <view class="picker address-picker">
+          <view>
+            <view class="address-main">{{selectedAddress ? houseAddress : '请选择房屋地址'}}</view>
+            <view class="address-contact" wx:if="{{selectedAddress}}">{{selectedAddress.name}} {{selectedAddress.phone}}</view>
+          </view>
+          <text>切换</text>
+        </view>
+      </picker>
+      <view class="empty-address" wx:else bindtap="goToAddAddress">暂无地址，点击新增</view>
+      <view class="add-address" bindtap="goToAddAddress">新增地址</view>
+    </view>
+
+    <view class="form-item">
+      <view class="label">房屋面积(㎡)</view>
+      <input class="input" type="digit" placeholder="请输入房屋面积" value="{{houseArea}}" bindinput="onAreaInput" />
+    </view>
+
+    <view class="form-item">
+      <view class="label">预算范围(万元)</view>
+      <view class="budget-inputs">
+        <input class="input" type="digit" placeholder="最低" value="{{budgetMin}}" bindinput="onBudgetMinInput" />
+        <text>-</text>
+        <input class="input" type="digit" placeholder="最高" value="{{budgetMax}}" bindinput="onBudgetMaxInput" />
+      </view>
+      <view class="smart-recommend-btn" bindtap="getSmartRecommendations">
+        智能推荐
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="label">预约时间</view>
+      <picker mode="date" bindchange="onDateChange">
+        <view class="picker">
+          {{appointmentTime || '请选择预约时间'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <view class="label-row">
+        <view class="label">联系电话</view>
+        <view class="phone-default" bindtap="useRegisteredPhone">使用注册手机号</view>
+      </view>
+      <input class="input" type="number" placeholder="请输入联系电话，商家将通过此号码联系您" value="{{contactPhone}}" bindinput="onContactPhoneInput" />
+      <view class="phone-tip">默认带出注册手机号，也可以改成其他联系电话。</view>
+    </view>
+
+    <view class="form-item">
+      <view class="label">备注</view>
+      <textarea class="textarea" placeholder="请输入备注" value="{{remark}}" bindinput="onRemarkInput" />
+    </view>
+  </view>
+
+  <view class="submit-btn" bindtap="submitOrder">{{selectedMerchant ? '提交预约' : '发布需求'}}</view>
+
+  <view class="modal {{showRecommend ? 'show' : ''}}" wx:if="{{showRecommend}}">
+    <view class="modal-mask" bindtap="hideRecommend"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">智能推荐方案</text>
+        <text class="modal-close" bindtap="hideRecommend">×</text>
+      </view>
+      <scroll-view class="modal-body" scroll-y>
+        <view class="recommend-list" wx:if="{{recommendations.length > 0}}">
+          <view class="recommend-item" wx:for="{{recommendations}}" wx:key="index" bindtap="selectRecommendation" data-index="{{index}}">
+            <view class="recommend-info">
+              <view class="recommend-name">{{item.merchant.merchantName}}</view>
+              <view class="recommend-meta">
+                <text>⭐ {{item.merchant.rating || 5.0}}</text>
+                <text>📋 {{item.category ? item.category.categoryName : ''}}</text>
+              </view>
+            </view>
+            <view class="recommend-price">
+              <text class="price-value">约{{item.estimatedPrice}}万</text>
+            </view>
+          </view>
+        </view>
+        <view class="no-result" wx:else>
+          <text>暂无推荐方案</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

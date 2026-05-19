@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="header">
+    <text class="title">商家信息</text>
+    <text class="status {{merchant.status === 1 ? 'approved' : 'pending'}}">
+      {{merchant.status === 1 ? '已认证' : '待审核'}}
+    </text>
+  </view>
+
+  <view class="info-card" wx:if="{{merchant.id}}">
+    <view class="info-item">
+      <text class="label">商家名称</text>
+      <text class="value">{{merchant.merchantName}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">联系电话</text>
+      <text class="value">{{merchant.phone}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">服务地区</text>
+      <text class="value">{{merchant.serviceArea}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">经营年限</text>
+      <text class="value">{{merchant.years}}年</text>
+    </view>
+    <view class="info-item">
+      <text class="label">擅长领域</text>
+      <text class="value">{{merchant.businessScope}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">商家简介</text>
+      <text class="value">{{merchant.description}}</text>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!merchant.id && !loading}}">
+    <text>您还没有提交商家入驻申请</text>
+    <button class="apply-btn" bindtap="goToApply">立即申请</button>
+  </view>
+</view>

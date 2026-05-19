@@ -1,0 +1,55 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{currentTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0">需求大厅</view>
+    <view class="tab {{currentTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1">进行中</view>
+    <view class="tab {{currentTab === 2 ? 'active' : ''}}" bindtap="switchTab" data-index="2">已完成</view>
+  </view>
+
+  <view class="order-list" wx:if="{{orders.length > 0}}">
+    <view class="order-card" wx:for="{{orders}}" wx:key="id">
+      <view class="order-header" bindtap="goToDetail" data-id="{{item.id}}">
+        <text class="order-no">{{item.orderNo}}</text>
+        <text class="order-status">{{item.statusName}}</text>
+      </view>
+      
+      <view class="order-body" bindtap="goToDetail" data-id="{{item.id}}">
+        <view class="info-row">
+          <text class="label">客户：</text>
+          <text class="value">{{item.userName || '用户'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">电话：</text>
+          <text class="value">{{item.userPhone || '暂无'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">地址：</text>
+          <text class="value">{{item.houseAddress}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">品类：</text>
+          <text class="value">{{item.categoryName}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">预算：</text>
+          <text class="value">¥{{item.budgetMin}}-{{item.budgetMax}}</text>
+        </view>
+      </view>
+
+      <view class="order-actions">
+        <view wx:if="{{currentTab === 0}}" class="btn btn-primary" bindtap="acceptOrder" data-id="{{item.id}}">联系并接单</view>
+        <view wx:if="{{currentTab === 1 && item.status === 1}}" class="btn btn-primary" bindtap="startWork" data-id="{{item.id}}">开始施工</view>
+        <view wx:if="{{currentTab === 1}}" class="btn btn-primary" bindtap="goToNodes" data-id="{{item.id}}">施工节点</view>
+        <view wx:if="{{currentTab === 1 && item.status === 2}}" class="btn btn-success" bindtap="completeWork" data-id="{{item.id}}">完成施工</view>
+        <view wx:if="{{currentTab === 2}}" class="btn btn-default" bindtap="goToNodes" data-id="{{item.id}}">查看进度</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{orders.length === 0 && !hasMore}}">
+    <text>暂无订单</text>
+  </view>
+
+  <view class="loading" wx:if="{{hasMore && orders.length > 0}}">
+    <text>加载中...</text>
+  </view>
+</view>

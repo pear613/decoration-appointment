@@ -1,0 +1,16 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{currentTab === 1 ? 'active' : ''}}" data-type="1" bindtap="switchTab">装修方式</view>
+    <view class="tab {{currentTab === 2 ? 'active' : ''}}" data-type="2" bindtap="switchTab">装修工程</view>
+  </view>
+  <view class="card" wx:for="{{categories}}" wx:key="id">
+    <view>
+      <view class="name">{{item.categoryName}}</view>
+      <view class="meta">排序 {{item.sortOrder || 0}} · {{item.statusName}}</view>
+    </view>
+    <button class="btn {{item.status === 1 ? 'down' : 'up'}}" data-id="{{item.id}}" data-status="{{item.status}}" bindtap="toggleStatus">
+      {{item.status === 1 ? '下架' : '上架'}}
+    </button>
+  </view>
+  <view class="empty" wx:if="{{categories.length === 0}}">暂无品类</view>
+</view>

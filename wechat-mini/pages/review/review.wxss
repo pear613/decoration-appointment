@@ -1,0 +1,103 @@
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.form-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.rate {
+  display: flex;
+  gap: 16rpx;
+}
+
+.rate text {
+  font-size: 48rpx;
+  color: #ddd;
+}
+
+.rate text.active {
+  color: #faad14;
+}
+
+.textarea {
+  width: 100%;
+  height: 200rpx;
+  padding: 16rpx;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+}
+
+.image-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.image-item, .upload {
+  position: relative;
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.review-img {
+  width: 100%;
+  height: 100%;
+}
+
+.remove {
+  position: absolute;
+  top: 6rpx;
+  right: 6rpx;
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+}
+
+.upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+  color: #999;
+  font-size: 44rpx;
+}
+
+.upload-text {
+  font-size: 22rpx;
+  margin-top: 8rpx;
+}
+
+.submit-btn {
+  background: #1890ff;
+  color: #fff;
+  text-align: center;
+  padding: 24rpx;
+  border-radius: 8rpx;
+  font-size: 32rpx;
+  margin: 40rpx 20rpx;
+}

@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="card">
+    <view class="form-item">
+      <view class="label">服务态度</view>
+      <view class="rate">
+        <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" bindtap="setServiceScore" data-score="{{item}}" class="{{item <= serviceScore ? 'active' : ''}}">★</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="label">施工质量</view>
+      <view class="rate">
+        <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" bindtap="setQualityScore" data-score="{{item}}" class="{{item <= qualityScore ? 'active' : ''}}">★</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="label">准时程度</view>
+      <view class="rate">
+        <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" bindtap="setPunctualScore" data-score="{{item}}" class="{{item <= punctualScore ? 'active' : ''}}">★</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="label">总体评分</view>
+      <view class="rate">
+        <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" bindtap="setRating" data-score="{{item}}" class="{{item <= rating ? 'active' : ''}}">★</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="label">评价内容</view>
+      <textarea class="textarea" placeholder="请分享您的装修体验" bindinput="onContentInput" />
+    </view>
+
+    <view class="form-item">
+      <view class="label">评价图片（可选）</view>
+      <view class="image-list">
+        <view class="image-item" wx:for="{{images}}" wx:key="*this">
+          <image src="{{item}}" mode="aspectFill" class="review-img"></image>
+          <view class="remove" data-index="{{index}}" bindtap="removeImage">×</view>
+        </view>
+        <view class="upload" wx:if="{{images.length < 6}}" bindtap="chooseImage">+
+          <view class="upload-text">添加图片</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="submit-btn" bindtap="submitReview">提交评价</view>
+</view>

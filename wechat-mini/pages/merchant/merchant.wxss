@@ -1,0 +1,235 @@
+.container {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  padding: 48rpx 32rpx 72rpx;
+  color: #fff;
+  border-radius: 0 0 48rpx 48rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -15%;
+  width: 350rpx;
+  height: 350rpx;
+  background: radial-gradient(circle, rgba(22, 119, 255, 0.25) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.header-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.header-subtitle {
+  font-size: 26rpx;
+  opacity: 0.8;
+  margin-top: 10rpx;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.search-bar {
+  background: #fff;
+  padding: 20rpx 28rpx;
+  margin: -40rpx 24rpx 24rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(22, 119, 255, 0.12);
+}
+
+.search-input {
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  padding: 20rpx 28rpx;
+  font-size: 28rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.3s;
+}
+
+.search-input:focus {
+  background: #fff;
+  border-color: #1677ff;
+}
+
+.search-input::placeholder {
+  color: #bfbfbf;
+}
+
+.ranking-header {
+  display: flex;
+  padding: 16rpx 28rpx;
+  font-size: 24rpx;
+  color: #8c8c8c;
+  font-weight: 500;
+}
+
+.rank-num { width: 80rpx; text-align: center; }
+.rank-merchant { flex: 1; }
+.rank-rating { width: 100rpx; text-align: center; }
+.rank-orders { width: 80rpx; text-align: center; }
+
+.merchant-list {
+  padding: 0 24rpx 140rpx;
+}
+
+.merchant-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  border: 1rpx solid #f0f0f0;
+  transition: all 0.3s;
+}
+
+.merchant-card:active {
+  transform: scale(0.99);
+}
+
+.merchant-card.top-1 {
+  background: linear-gradient(135deg, #fff7e6 0%, #fff1b8 100%);
+  border: 2rpx solid #faad14;
+}
+
+.merchant-card.top-2 {
+  background: linear-gradient(135deg, #f0f5ff 0%, #d9e4ff 100%);
+  border: 2rpx solid #adc6ff;
+}
+
+.merchant-card.top-3 {
+  background: linear-gradient(135deg, #fff0f6 0%, #ffadd2 100%);
+  border: 2rpx solid #ff85c2;
+}
+
+.merchant-card .rank-num {
+  width: 80rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #595959;
+}
+
+.rank-badge {
+  width: 52rpx;
+  height: 52rpx;
+  line-height: 52rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #faad14, #d48806);
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.merchant-card.top-2 .rank-badge {
+  background: linear-gradient(135deg, #1677ff, #4090ef);
+}
+
+.merchant-card.top-3 .rank-badge {
+  background: linear-gradient(135deg, #eb2f96, #c41d7f);
+}
+
+.merchant-info {
+  flex: 1;
+}
+
+.merchant-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.merchant-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-right: 12rpx;
+  color: #262626;
+}
+
+.merchant-status {
+  font-size: 22rpx;
+  color: #52c41a;
+  padding: 4rpx 12rpx;
+  background: #f6ffed;
+  border-radius: 8rpx;
+}
+
+.merchant-meta {
+  display: flex;
+  gap: 20rpx;
+}
+
+.meta-item {
+  font-size: 22rpx;
+  color: #8c8c8c;
+}
+
+.merchant-card .rank-rating {
+  width: 100rpx;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rating-score {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #faad14;
+}
+
+.rating-star {
+  font-size: 24rpx;
+  color: #faad14;
+  margin-left: 4rpx;
+}
+
+.merchant-card .rank-orders {
+  width: 80rpx;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.order-count {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1677ff;
+}
+
+.order-label {
+  font-size: 20rpx;
+  color: #8c8c8c;
+  margin-left: 4rpx;
+}
+
+.empty {
+  text-align: center;
+  padding: 120rpx 0;
+  color: #bfbfbf;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  opacity: 0.4;
+}
+
+.load-more {
+  text-align: center;
+  padding: 32rpx;
+  color: #8c8c8c;
+  font-size: 26rpx;
+}
