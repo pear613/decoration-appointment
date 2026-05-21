@@ -5,6 +5,8 @@
     "minified": true,
     "uglifyFileName": false,
     "enhance": true,
+    "ignoreDevUnusedFiles": false,
+    "ignoreUploadUnusedFiles": false,
     "packNpmRelationList": [],
     "babelSetting": {
       "ignore": [],
@@ -15,6 +17,7 @@
     "minifyWXML": true
   },
   "compileType": "miniprogram",
+  "miniprogramRoot": "wechat-mini/",
   "simulatorPluginLibVersion": {},
   "packOptions": {
     "ignore": [],

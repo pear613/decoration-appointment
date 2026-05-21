@@ -83,6 +83,36 @@ public class UserController {
         return Result.success(result);
     }
 
+    @PostMapping("/admin")
+    public Result<UserDTO> createUser(HttpServletRequest request, @RequestBody UserDTO userDTO) {
+        Result<Void> auth = checkAdmin(request);
+        if (auth != null) {
+            return Result.error(auth.getCode(), auth.getMessage());
+        }
+        UserDTO result = userService.createUser(userDTO);
+        return Result.success(result);
+    }
+
+    @PutMapping("/admin/{id}")
+    public Result<UserDTO> updateUserByAdmin(HttpServletRequest request, @PathVariable Long id, @RequestBody UserDTO userDTO) {
+        Result<Void> auth = checkAdmin(request);
+        if (auth != null) {
+            return Result.error(auth.getCode(), auth.getMessage());
+        }
+        UserDTO result = userService.updateUserByAdmin(id, userDTO);
+        return Result.success(result);
+    }
+
+    @DeleteMapping("/admin/{id}")
+    public Result<Void> deleteUser(HttpServletRequest request, @PathVariable Long id) {
+        Result<Void> auth = checkAdmin(request);
+        if (auth != null) {
+            return auth;
+        }
+        userService.deleteUser(id);
+        return Result.success();
+    }
+
     @PutMapping("/role")
     public Result<UserDTO> updateUserRole(HttpServletRequest request, @RequestBody Map<String, Object> params) {
         Long adminId = getUserId(request);
@@ -103,7 +133,8 @@ public class UserController {
     public Result<PageResult<UserDTO>> getUserList(HttpServletRequest request, 
             @RequestParam(defaultValue = "1") Integer current,
             @RequestParam(defaultValue = "10") Integer size,
-            @RequestParam(required = false) Integer role) {
+            @RequestParam(required = false) Integer role,
+            @RequestParam(required = false) String keyword) {
         Long adminId = getUserId(request);
         if (adminId == null) {
             return Result.error(401, "无效的Token");
@@ -112,7 +143,7 @@ public class UserController {
         if (admin == null || admin.getRole() != 3) {
             return Result.error(403, "无权限，只有管理员可操作");
         }
-        PageResult<UserDTO> page = userService.getUserList(current, size, role);
+        PageResult<UserDTO> page = userService.getUserList(current, size, role, keyword);
         return Result.success(page);
     }
 
@@ -142,5 +173,17 @@ public class UserController {
         } catch (Exception e) {
             return null;
         }
+    }
+
+    private Result<Void> checkAdmin(HttpServletRequest request) {
+        Long adminId = getUserId(request);
+        if (adminId == null) {
+            return Result.error(401, "无效的Token");
+        }
+        UserDTO admin = userService.getUserInfo(adminId);
+        if (admin == null || admin.getRole() != 3) {
+            return Result.error(403, "无权限，只有管理员可操作");
+        }
+        return null;
     }
 }

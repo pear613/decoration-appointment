@@ -12,7 +12,10 @@ public interface UserService extends IService<User> {
     UserDTO register(RegisterRequest request);
     UserDTO getUserInfo(Long userId);
     UserDTO updateUserInfo(Long userId, UserDTO userDTO);
+    UserDTO createUser(UserDTO userDTO);
+    UserDTO updateUserByAdmin(Long userId, UserDTO userDTO);
     UserDTO updateUserRole(Long userId, Integer role);
-    PageResult<UserDTO> getUserList(Integer current, Integer size, Integer role);
+    void deleteUser(Long userId);
+    PageResult<UserDTO> getUserList(Integer current, Integer size, Integer role, String keyword);
     PageResult<UserDTO> getLoginOptions(Integer current, Integer size);
 }

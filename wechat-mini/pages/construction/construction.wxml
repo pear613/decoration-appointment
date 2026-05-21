@@ -1,8 +1,9 @@
 <view class="container">
   <view class="progress-timeline">
-    <view class="timeline-item {{index < currentStage ? 'completed' : ''}} {{index === currentStage - 1 ? 'current' : ''}}" wx:for="{{nodes}}" wx:key="id">
+        <view class="timeline-item {{index < currentStage ? 'completed' : ''}} {{index === currentStage - 1 ? 'current' : ''}} {{item.status === 3 ? 'rejected' : ''}}" wx:for="{{nodes}}" wx:key="id">
       <view class="timeline-dot">
         <view class="dot" wx:if="{{item.status === 2}}">✓</view>
+        <view class="dot rejected" wx:elif="{{item.status === 3}}">!</view>
         <view class="dot active" wx:elif="{{item.status === 1}}"></view>
         <view class="dot" wx:else></view>
       </view>
@@ -10,7 +11,7 @@
         <view class="timeline-title">{{item.nodeStageName}}</view>
         <view class="timeline-status status-{{item.status}}">{{item.statusName}}</view>
         <view class="timeline-actions" wx:if="{{item.status < 2}}">
-          <button wx:if="{{isMerchant && item.status === 0}}" size="mini" bindtap="startNode" data-id="{{item.id}}">开始</button>
+          <button wx:if="{{isMerchant && (item.status === 0 || item.status === 3)}}" size="mini" bindtap="startNode" data-id="{{item.id}}">{{item.status === 3 ? '整改上传' : '开始'}}</button>
           <button wx:if="{{isMerchant && item.status === 1}}" size="mini" bindtap="completeNode" data-id="{{item.id}}">重新上传</button>
         </view>
       </view>
@@ -29,10 +30,12 @@
           <image wx:for="{{item.images}}" wx:for-item="img" wx:key="*this" src="{{img}}" mode="aspectFill" class="detail-img"></image>
         </view>
         <view class="detail-remark" wx:if="{{item.remark}}">备注：{{item.remark}}</view>
+        <view class="reject-reason" wx:if="{{item.rejectReason}}">驳回原因：{{item.rejectReason}}</view>
         <view class="detail-actions">
-          <button wx:if="{{isMerchant && item.status === 0}}" size="mini" bindtap="startNode" data-id="{{item.id}}">开始施工</button>
+          <button wx:if="{{isMerchant && (item.status === 0 || item.status === 3)}}" size="mini" bindtap="startNode" data-id="{{item.id}}">{{item.status === 3 ? '整改上传' : '开始施工'}}</button>
           <button wx:if="{{isMerchant && item.status === 1}}" size="mini" bindtap="completeNode" data-id="{{item.id}}">重新上传</button>
           <button wx:if="{{!isMerchant && item.status === 1}}" size="mini" type="primary" bindtap="verifyNode" data-id="{{item.id}}">确认验收</button>
+          <button wx:if="{{!isMerchant && item.status === 1}}" size="mini" type="warn" bindtap="rejectNode" data-id="{{item.id}}">驳回整改</button>
         </view>
       </view>
     </view>
@@ -56,6 +59,17 @@
         <button bindtap="cancelUpload">取消</button>
         <button type="primary" bindtap="confirmStart" wx:if="{{currentNodeStatus === 0}}">提交</button>
         <button type="primary" bindtap="confirmComplete" wx:if="{{currentNodeStatus === 1}}">重新提交</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="modal-mask" wx:if="{{showRejectModal}}">
+    <view class="modal-content">
+      <view class="modal-title">填写驳回原因</view>
+      <textarea class="remark-input" placeholder="请说明需要整改的问题" bindinput="onRejectReasonInput" value="{{rejectReason}}"></textarea>
+      <view class="modal-btns">
+        <button bindtap="cancelReject">取消</button>
+        <button type="warn" bindtap="confirmReject">确认驳回</button>
       </view>
     </view>
   </view>

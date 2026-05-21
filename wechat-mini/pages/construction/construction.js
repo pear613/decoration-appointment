@@ -7,8 +7,10 @@ Page({
     currentNodeId: null,
     currentNodeStatus: 0,
     showUploadModal: false,
+    showRejectModal: false,
     tempImages: [],
     remark: '',
+    rejectReason: '',
     isMerchant: false
   },
   onLoad(options) {
@@ -21,7 +23,7 @@ Page({
     API.nodeAPI.getNodesByOrderId(this.data.orderId).then(res => {
       const nodes = res.data.map(item => {
         const stageNames = ['', '拆除阶段', '水电阶段', '瓦工阶段', '木工阶段', '油漆阶段'];
-        const statusNames = ['待施工', '待用户验收', '已完成'];
+        const statusNames = ['待施工', '待用户验收', '已完成', '已驳回'];
         item.nodeStageName = stageNames[item.nodeStage] || item.nodeName;
         item.statusName = statusNames[item.status] || '未知';
         return item;
@@ -32,6 +34,9 @@ Page({
         if (nodes[i].status === 2) {
           currentStage = i + 2;
         } else if (nodes[i].status === 1) {
+          currentStage = i + 1;
+          break;
+        } else if (nodes[i].status === 3) {
           currentStage = i + 1;
           break;
         } else if (nodes[i].status === 0) {
@@ -66,6 +71,9 @@ Page({
   },
   onRemarkInput(e) {
     this.setData({ remark: e.detail.value });
+  },
+  onRejectReasonInput(e) {
+    this.setData({ rejectReason: e.detail.value });
   },
   confirmStart() {
     const imagesJson = JSON.stringify(this.data.tempImages);
@@ -120,6 +128,27 @@ Page({
           });
         }
       }
+    });
+  },
+  rejectNode(e) {
+    const id = e.currentTarget.dataset.id;
+    this.setData({ currentNodeId: id, showRejectModal: true, rejectReason: '' });
+  },
+  cancelReject() {
+    this.setData({ showRejectModal: false, currentNodeId: null, rejectReason: '' });
+  },
+  confirmReject() {
+    const reason = this.data.rejectReason.trim();
+    if (!reason) {
+      wx.showToast({ title: '请填写驳回原因', icon: 'none' });
+      return;
+    }
+    API.nodeAPI.rejectNode(this.data.currentNodeId, reason).then(() => {
+      wx.showToast({ title: '已驳回' });
+      this.setData({ showRejectModal: false, currentNodeId: null, rejectReason: '' });
+      this.loadNodes();
+    }).catch(err => {
+      wx.showToast({ title: err.message || '驳回失败', icon: 'none' });
     });
   }
 });

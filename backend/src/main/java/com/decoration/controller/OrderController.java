@@ -79,6 +79,18 @@ public class OrderController {
         return Result.success(pageResult);
     }
 
+    @GetMapping("/admin/list")
+    public Result<PageResult<OrderDTO>> getAdminOrders(
+            @RequestParam(defaultValue = "1") Long current,
+            @RequestParam(defaultValue = "10") Long size,
+            @RequestParam(required = false) Integer status,
+            @RequestParam(required = false) String keyword) {
+        Page<OrderDTO> page = new Page<>(current, size);
+        IPage<OrderDTO> result = orderService.getAdminOrders(page, status, keyword);
+        PageResult<OrderDTO> pageResult = new PageResult<>(result.getTotal(), result.getRecords(), result.getCurrent(), result.getSize());
+        return Result.success(pageResult);
+    }
+
     @GetMapping("/pending")
     public Result<PageResult<OrderDTO>> getPendingOrders(
             @RequestParam(defaultValue = "1") Long current,
@@ -131,6 +143,12 @@ public class OrderController {
         Integer userRole = getUserRole(request);
         OrderDTO order = orderService.cancelOrder(id, userId, userRole);
         return Result.success(order);
+    }
+
+    @DeleteMapping("/admin/{id}")
+    public Result<Void> deleteAdminOrder(@PathVariable Long id) {
+        orderService.deleteAdminOrder(id);
+        return Result.success();
     }
 
     private Long getUserId(HttpServletRequest request) {

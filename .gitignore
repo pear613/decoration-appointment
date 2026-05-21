@@ -1,0 +1,7 @@
+backend/target/
+admin-web/node_modules/
+admin-web/dist/
+wechat-mini/.env.local
+project.private.config.json
+wechat-mini/project.private.config.json
+.idea/

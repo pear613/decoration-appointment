@@ -13,8 +13,10 @@ const userAPI = {
 const merchantAPI = {
   apply: (data) => app.request({ url: '/merchant/apply', method: 'POST', data }),
   getMyMerchant: () => app.request({ url: '/merchant/my', method: 'GET' }),
+  updateMyMerchant: (data) => app.request({ url: '/merchant/my', method: 'PUT', data }),
   getMerchantById: (id) => app.request({ url: `/merchant/${id}`, method: 'GET' }),
   getMerchantList: (params) => app.request({ url: '/merchant/list', method: 'GET', data: params }),
+  deleteMerchant: (id) => app.request({ url: `/merchant/${id}`, method: 'DELETE' }),
   audit: (id, status, rejectReason) => app.request({ 
     url: '/merchant/audit', 
     method: 'PUT', 
@@ -46,12 +48,14 @@ const nodeAPI = {
   updateNode: (id, data) => app.request({ url: `/node/${id}`, method: 'PUT', data }),
   completeNode: (id, data) => app.request({ url: `/node/${id}/complete`, method: 'PUT', data: data || {} }),
   verifyNode: (id) => app.request({ url: `/node/${id}/verify`, method: 'PUT' }),
+  rejectNode: (id, rejectReason) => app.request({ url: `/node/${id}/reject`, method: 'PUT', data: { rejectReason } }),
   getNodesByOrderId: (orderId) => app.request({ url: `/node/list/${orderId}`, method: 'GET' })
 };
 
 const reviewAPI = {
   addReview: (data) => app.request({ url: '/review', method: 'POST', data }),
   reply: (id, reply) => app.request({ url: `/review/${id}/reply`, method: 'PUT', data: { reply } }),
+  getMyReviews: (params) => app.request({ url: '/review/my/list', method: 'GET', data: params }),
   getMerchantReviews: (params) => app.request({ url: '/review/merchant/list', method: 'GET', data: params }),
   getAdminReviews: (params) => app.request({ url: '/review/admin/list', method: 'GET', data: params }),
   audit: (id, status, reason) => app.request({ url: `/review/${id}/audit`, method: 'PUT', data: { status, reason } })

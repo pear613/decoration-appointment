@@ -11,6 +11,7 @@ public interface ReviewService extends IService<Review> {
     ReviewDTO reply(Long merchantId, Long reviewId, String reply);
     IPage<ReviewDTO> getMerchantReviews(Page<ReviewDTO> page, Long merchantId);
     IPage<ReviewDTO> getOrderReviews(Page<ReviewDTO> page, Long orderId);
-    IPage<ReviewDTO> getAdminReviews(Page<ReviewDTO> page, Integer status);
+    IPage<ReviewDTO> getUserReviews(Page<ReviewDTO> page, Long userId);
+    IPage<ReviewDTO> getAdminReviews(Page<ReviewDTO> page, Integer status, String keyword);
     ReviewDTO auditReview(Long id, Integer status, String reason);
 }

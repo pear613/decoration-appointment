@@ -13,6 +13,10 @@ public interface MerchantService extends IService<Merchant> {
     MerchantDTO getMyMerchant(Long userId);
     MerchantDTO getMerchantById(Long id);
     IPage<MerchantDTO> getMerchantList(Page<MerchantDTO> page, Integer status, String keyword);
+    MerchantDTO createMerchant(MerchantDTO merchantDTO);
+    MerchantDTO updateMerchant(Long id, MerchantDTO merchantDTO);
+    MerchantDTO updateMyMerchant(Long userId, MerchantDTO merchantDTO);
     void audit(Long id, Integer status, String rejectReason);
+    void deleteMerchant(Long id);
     List<MerchantDTO> getAllActiveMerchants();
 }

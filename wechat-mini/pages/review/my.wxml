@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="review-card" wx:for="{{reviews}}" wx:key="id">
+    <view class="card-head">
+      <view>
+        <view class="merchant-name">{{item.merchantName || '商家'}}</view>
+        <view class="order-no">订单：{{item.orderNo || '-'}}</view>
+      </view>
+      <view class="status status-{{item.status}}">{{item.statusName}}</view>
+    </view>
+
+    <view class="rating">★ {{item.rating || 5}} 分</view>
+    <view class="score-row">服务 {{item.serviceScore || 5}} · 质量 {{item.qualityScore || 5}} · 准时 {{item.punctualScore || 5}}</view>
+    <view class="content">{{item.content || '未填写评价内容'}}</view>
+
+    <view class="image-list" wx:if="{{item.imageList && item.imageList.length > 0}}">
+      <image class="review-img" wx:for="{{item.imageList}}" wx:for-item="img" wx:key="*this" src="{{img}}" mode="aspectFill" data-src="{{img}}" data-urls="{{item.imageList}}" bindtap="previewImage"></image>
+    </view>
+
+    <view class="audit-reason" wx:if="{{item.auditReason}}">处理原因：{{item.auditReason}}</view>
+    <view class="reply" wx:if="{{item.reply}}">商家回复：{{item.reply}}</view>
+    <view class="card-foot">
+      <text>{{item.createTimeText}}</text>
+      <button size="mini" data-id="{{item.orderId}}" bindtap="goToOrder">查看订单</button>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && reviews.length === 0}}">暂无评价记录</view>
+  <view class="load-more" wx:if="{{reviews.length > 0}}">{{hasMore ? '上拉加载更多' : '没有更多了'}}</view>
+</view>

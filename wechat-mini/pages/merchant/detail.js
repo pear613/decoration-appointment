@@ -4,12 +4,20 @@ Page({
   data: {
     merchant: {},
     reviews: [],
-    loading: true
+    loading: true,
+    id: null
   },
   onLoad(options) {
     if (options.id) {
+      this.setData({ id: options.id });
       this.loadMerchant(options.id);
       this.loadReviews(options.id);
+    }
+  },
+  onShow() {
+    if (this.data.id) {
+      this.loadMerchant(this.data.id);
+      this.loadReviews(this.data.id);
     }
   },
   loadMerchant(id) {
@@ -21,7 +29,7 @@ Page({
   },
   loadReviews(id) {
     API.reviewAPI.getMerchantReviews({ merchantId: id, current: 1, size: 20 }).then(res => {
-      const reviews = (res.data.records || []).map(item => {
+      const reviews = (res.data.records || []).filter(item => item.status === 1).map(item => {
         try {
           item.imageList = item.images ? JSON.parse(item.images) : [];
         } catch (e) {

@@ -23,6 +23,7 @@ public class DatabaseMigration {
         ensureOrderContactPhoneColumn();
         ensureOrderDemandTypeColumn();
         ensureReviewStatusColumns();
+        ensureNodeRejectReasonColumn();
     }
 
     private void ensureUserPasswordColumn() {
@@ -85,5 +86,16 @@ public class DatabaseMigration {
             log.info("Adding missing review.audit_reason column");
             jdbcTemplate.execute("ALTER TABLE review ADD COLUMN audit_reason VARCHAR(255) DEFAULT NULL COMMENT '审核原因' AFTER status");
         }
+    }
+
+    private void ensureNodeRejectReasonColumn() {
+        Integer count = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'construction_node' AND COLUMN_NAME = 'reject_reason'",
+                Integer.class);
+        if (count != null && count > 0) {
+            return;
+        }
+        log.info("Adding missing construction_node.reject_reason column");
+        jdbcTemplate.execute("ALTER TABLE construction_node ADD COLUMN reject_reason VARCHAR(255) DEFAULT NULL COMMENT '驳回原因' AFTER remark");
     }
 }

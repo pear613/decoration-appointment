@@ -59,6 +59,7 @@ public class ConstructionNodeServiceImpl extends ServiceImpl<ConstructionNodeMap
                 node.setRemark(nodeDTO.getRemark());
             }
             node.setStatus(1);
+            node.setRejectReason(null);
         } else {
             BeanUtil.copyProperties(nodeDTO, node);
             if (StrUtil.isNotBlank(nodeDTO.getImagesJson())) {
@@ -88,6 +89,27 @@ public class ConstructionNodeServiceImpl extends ServiceImpl<ConstructionNodeMap
         }
         
         node.setStatus(1);
+        node.setRejectReason(null);
+        this.updateById(node);
+
+        return getNodeDetail(id);
+    }
+
+    @Override
+    public ConstructionNodeDTO rejectNode(Long id, String rejectReason) {
+        ConstructionNode node = this.getById(id);
+        if (node == null) {
+            throw new IllegalArgumentException("节点不存在");
+        }
+        if (node.getStatus() != 1) {
+            throw new IllegalArgumentException("当前节点不是待验收状态");
+        }
+        if (StrUtil.isBlank(rejectReason)) {
+            throw new IllegalArgumentException("请填写驳回原因");
+        }
+
+        node.setStatus(3);
+        node.setRejectReason(rejectReason);
         this.updateById(node);
 
         return getNodeDetail(id);

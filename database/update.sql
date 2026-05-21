@@ -22,3 +22,6 @@ UPDATE user SET password = '123456' WHERE password IS NULL OR password = '';
 
 -- 角色说明：1-用户 2-商家 3-管理员
 UPDATE user SET role = 1 WHERE role = 0;
+
+-- 添加施工节点驳回原因字段
+ALTER TABLE construction_node ADD COLUMN reject_reason VARCHAR(255) DEFAULT NULL COMMENT '驳回原因' AFTER remark;

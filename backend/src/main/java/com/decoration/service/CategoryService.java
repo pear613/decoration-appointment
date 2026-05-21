@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface CategoryService extends IService<Category> {
     List<CategoryDTO> getCategoryList(Integer categoryType);
-    List<CategoryDTO> getAdminCategoryList(Integer categoryType);
+    List<CategoryDTO> getAdminCategoryList(Integer categoryType, String keyword);
     CategoryDTO getCategoryById(Long id);
     CategoryDTO addCategory(CategoryDTO categoryDTO);
     CategoryDTO updateCategory(Long id, CategoryDTO categoryDTO);

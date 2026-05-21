@@ -62,13 +62,29 @@ public class ReviewController {
         return Result.success(pageResult);
     }
 
+    @GetMapping("/my/list")
+    public Result<PageResult<ReviewDTO>> getMyReviews(
+            HttpServletRequest request,
+            @RequestParam(defaultValue = "1") Long current,
+            @RequestParam(defaultValue = "10") Long size) {
+        Long userId = getUserId(request);
+        if (userId == null) {
+            return Result.error(401, "请先登录");
+        }
+        Page<ReviewDTO> page = new Page<>(current, size);
+        IPage<ReviewDTO> result = reviewService.getUserReviews(page, userId);
+        PageResult<ReviewDTO> pageResult = new PageResult<>(result.getTotal(), result.getRecords(), result.getCurrent(), result.getSize());
+        return Result.success(pageResult);
+    }
+
     @GetMapping("/admin/list")
     public Result<PageResult<ReviewDTO>> getAdminReviews(
             @RequestParam(defaultValue = "1") Long current,
             @RequestParam(defaultValue = "10") Long size,
-            @RequestParam(required = false) Integer status) {
+            @RequestParam(required = false) Integer status,
+            @RequestParam(required = false) String keyword) {
         Page<ReviewDTO> page = new Page<>(current, size);
-        IPage<ReviewDTO> result = reviewService.getAdminReviews(page, status);
+        IPage<ReviewDTO> result = reviewService.getAdminReviews(page, status, keyword);
         PageResult<ReviewDTO> pageResult = new PageResult<>(result.getTotal(), result.getRecords(), result.getCurrent(), result.getSize());
         return Result.success(pageResult);
     }

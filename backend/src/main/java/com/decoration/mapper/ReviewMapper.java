@@ -7,6 +7,6 @@ import org.apache.ibatis.annotations.Select;
 
 @Mapper
 public interface ReviewMapper extends BaseMapper<Review> {
-    @Select("SELECT AVG(rating) FROM review")
+    @Select("SELECT AVG(rating) FROM review WHERE status = 1")
     Double selectAvgRating();
 }

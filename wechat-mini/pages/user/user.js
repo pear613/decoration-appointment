@@ -37,6 +37,13 @@ Page({
   login() {
     this.setData({ showUserSelect: true });
   },
+  goToProfileEdit() {
+    if (!this.data.userInfo) {
+      this.login();
+      return;
+    }
+    wx.navigateTo({ url: '/pages/user/profile' });
+  },
   onLoginPhone(e) {
     this.setData({ 'loginForm.phone': e.detail.value });
   },

@@ -21,5 +21,8 @@ Page({
   },
   goToApply() {
     wx.navigateTo({ url: '/pages/merchant/apply' });
+  },
+  goToEdit() {
+    wx.navigateTo({ url: '/pages/merchant/edit' });
   }
 });

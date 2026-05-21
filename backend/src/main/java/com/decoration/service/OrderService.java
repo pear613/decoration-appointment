@@ -14,7 +14,9 @@ public interface OrderService extends IService<AppointmentOrder> {
     IPage<OrderDTO> getMerchantOrders(Page<OrderDTO> page, Long merchantId, Integer status);
     IPage<OrderDTO> getPendingOrders(Page<OrderDTO> page, Long currentUserId);
     IPage<OrderDTO> getDemands(Page<OrderDTO> page, Long currentUserId);
+    IPage<OrderDTO> getAdminOrders(Page<OrderDTO> page, Integer status, String keyword);
     OrderDTO acceptOrder(Long orderId, Long merchantId);
     OrderDTO updateOrderStatus(Long orderId, Integer status);
     OrderDTO cancelOrder(Long orderId, Long userId, Integer userRole);
+    void deleteAdminOrder(Long orderId);
 }

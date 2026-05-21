@@ -1,5 +1,5 @@
 <view class="container">
-  <view class="user-header">
+  <view class="user-header" bindtap="goToProfileEdit">
     <view class="avatar-wrap">
       <view class="avatar" wx:if="{{userInfo}}">
         <image wx:if="{{userInfo.avatar}}" src="{{userInfo.avatar}}" mode="aspectFill" />
@@ -14,7 +14,7 @@
       <view class="role" wx:if="{{userInfo}}">{{userInfo.roleName}}</view>
       <view class="role" wx:else>登录后享受更多服务</view>
     </view>
-    <view class="user-arrow" wx:if="{{userInfo}}" bindtap="showUserSelect">∇</view>
+    <view class="user-arrow" wx:if="{{userInfo}}">编辑</view>
   </view>
 
   <view class="role-select" wx:if="{{showUserSelect}}">
@@ -59,6 +59,10 @@
       <view class="menu-cell" bindtap="goToAddress">
         <text class="cell-icon">📍</text>
         <text class="cell-text">地址管理</text>
+      </view>
+      <view class="menu-cell" wx:if="{{userInfo}}" bindtap="goToProfileEdit">
+        <text class="cell-icon">👤</text>
+        <text class="cell-text">个人资料</text>
       </view>
       <view class="menu-cell" bindtap="goToMyReviews">
         <text class="cell-icon">⭐</text>

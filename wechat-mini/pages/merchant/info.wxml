@@ -6,6 +6,8 @@
     </text>
   </view>
 
+  <view class="edit-btn" wx:if="{{merchant.id}}" bindtap="goToEdit">修改商户信息</view>
+
   <view class="info-card" wx:if="{{merchant.id}}">
     <view class="info-item">
       <text class="label">商家名称</text>

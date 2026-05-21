@@ -27,12 +27,13 @@ public class CategoryController {
     }
 
     @GetMapping("/admin/list")
-    public Result<List<CategoryDTO>> getAdminCategoryList(@RequestParam(required = false) String categoryType) {
+    public Result<List<CategoryDTO>> getAdminCategoryList(@RequestParam(required = false) String categoryType,
+                                                          @RequestParam(required = false) String keyword) {
         Integer type = null;
         if (categoryType != null && !categoryType.isEmpty() && !"null".equals(categoryType) && !"undefined".equals(categoryType)) {
             try { type = Integer.parseInt(categoryType); } catch (Exception e) {}
         }
-        List<CategoryDTO> list = categoryService.getAdminCategoryList(type);
+        List<CategoryDTO> list = categoryService.getAdminCategoryList(type, keyword);
         return Result.success(list);
     }
 

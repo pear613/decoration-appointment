@@ -32,6 +32,13 @@ public class MerchantController {
         return Result.success(result);
     }
 
+    @PutMapping("/my")
+    public Result<MerchantDTO> updateMyMerchant(HttpServletRequest request, @RequestBody MerchantDTO merchantDTO) {
+        Long userId = getUserId(request);
+        MerchantDTO result = merchantService.updateMyMerchant(userId, merchantDTO);
+        return Result.success(result);
+    }
+
     @GetMapping("/{id}")
     public Result<MerchantDTO> getMerchantById(@PathVariable Long id) {
         MerchantDTO result = merchantService.getMerchantById(id);
@@ -67,6 +74,24 @@ public class MerchantController {
         }
         
         merchantService.audit(merchantId, statusVal, rejectReason);
+        return Result.success();
+    }
+
+    @PostMapping("/admin")
+    public Result<MerchantDTO> createMerchant(@RequestBody MerchantDTO merchantDTO) {
+        MerchantDTO result = merchantService.createMerchant(merchantDTO);
+        return Result.success(result);
+    }
+
+    @PutMapping("/admin/{id}")
+    public Result<MerchantDTO> updateMerchant(@PathVariable Long id, @RequestBody MerchantDTO merchantDTO) {
+        MerchantDTO result = merchantService.updateMerchant(id, merchantDTO);
+        return Result.success(result);
+    }
+
+    @DeleteMapping("/{id}")
+    public Result<Void> deleteMerchant(@PathVariable Long id) {
+        merchantService.deleteMerchant(id);
         return Result.success();
     }
 

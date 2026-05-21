@@ -33,10 +33,13 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryMapper, Category> i
     }
 
     @Override
-    public List<CategoryDTO> getAdminCategoryList(Integer categoryType) {
+    public List<CategoryDTO> getAdminCategoryList(Integer categoryType, String keyword) {
         LambdaQueryWrapper<Category> wrapper = new LambdaQueryWrapper<>();
         if (categoryType != null) {
             wrapper.eq(Category::getCategoryType, categoryType);
+        }
+        if (cn.hutool.core.util.StrUtil.isNotBlank(keyword)) {
+            wrapper.like(Category::getCategoryName, keyword);
         }
         wrapper.orderByAsc(Category::getSortOrder);
         return this.list(wrapper).stream().map(this::convertToDTO).collect(Collectors.toList());

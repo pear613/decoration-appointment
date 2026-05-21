@@ -16,6 +16,7 @@ public class ConstructionNode implements Serializable {
     private Integer status;
     private String images;
     private String remark;
+    private String rejectReason;
     private LocalDateTime createTime;
     private LocalDateTime updateTime;
     private LocalDateTime verifyTime;
@@ -34,6 +35,8 @@ public class ConstructionNode implements Serializable {
     public void setImages(String images) { this.images = images; }
     public String getRemark() { return remark; }
     public void setRemark(String remark) { this.remark = remark; }
+    public String getRejectReason() { return rejectReason; }
+    public void setRejectReason(String rejectReason) { this.rejectReason = rejectReason; }
     public LocalDateTime getCreateTime() { return createTime; }
     public void setCreateTime(LocalDateTime createTime) { this.createTime = createTime; }
     public LocalDateTime getUpdateTime() { return updateTime; }
@@ -57,6 +60,7 @@ public class ConstructionNode implements Serializable {
             case 0: return "待施工";
             case 1: return "待用户验收";
             case 2: return "已完成";
+            case 3: return "已驳回";
             default: return "未知";
         }
     }

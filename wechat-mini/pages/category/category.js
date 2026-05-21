@@ -8,6 +8,9 @@ Page({
   onLoad() {
     this.loadCategories();
   },
+  onShow() {
+    this.loadCategories();
+  },
   loadCategories() {
     API.categoryAPI.getCategoryList(this.data.currentTab).then(res => {
       this.setData({ categories: res.data });

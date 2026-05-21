@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/node")
@@ -36,6 +37,13 @@ public class ConstructionNodeController {
     @PutMapping("/{id}/verify")
     public Result<ConstructionNodeDTO> verifyNode(@PathVariable Long id) {
         ConstructionNodeDTO result = nodeService.verifyNode(id);
+        return Result.success(result);
+    }
+
+    @PutMapping("/{id}/reject")
+    public Result<ConstructionNodeDTO> rejectNode(@PathVariable Long id, @RequestBody Map<String, Object> params) {
+        String rejectReason = params.get("rejectReason") == null ? null : params.get("rejectReason").toString();
+        ConstructionNodeDTO result = nodeService.rejectNode(id, rejectReason);
         return Result.success(result);
     }
 

@@ -49,5 +49,43 @@ App({
         }
       });
     });
+  },
+  uploadFile: function(filePath) {
+    var _this = this;
+    return new Promise(function(resolve, reject) {
+      wx.uploadFile({
+        url: API_BASE_URL + '/upload/image',
+        filePath: filePath,
+        name: 'file',
+        header: {
+          'X-User-Id': wx.getStorageSync('userId') || '',
+          'Authorization': _this.globalData.token || ''
+        },
+        success: function(res) {
+          var data = {};
+          try {
+            data = JSON.parse(res.data || '{}');
+          } catch (e) {
+            data = {};
+          }
+          if (data.code === 200) {
+            resolve(data);
+          } else {
+            wx.showToast({
+              title: data.message || '上传失败',
+              icon: 'none'
+            });
+            reject(data);
+          }
+        },
+        fail: function(err) {
+          wx.showToast({
+            title: '上传失败',
+            icon: 'none'
+          });
+          reject(err);
+        }
+      });
+    });
   }
 });

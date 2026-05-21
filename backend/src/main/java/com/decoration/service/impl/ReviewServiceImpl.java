@@ -97,12 +97,25 @@ public class ReviewServiceImpl extends ServiceImpl<ReviewMapper, Review> impleme
     }
 
     @Override
-    public IPage<ReviewDTO> getAdminReviews(Page<ReviewDTO> page, Integer status) {
+    public IPage<ReviewDTO> getAdminReviews(Page<ReviewDTO> page, Integer status, String keyword) {
         Page<Review> reviewPage = new Page<>(page.getCurrent(), page.getSize());
         LambdaQueryWrapper<Review> wrapper = new LambdaQueryWrapper<>();
         if (status != null) {
             wrapper.eq(Review::getStatus, status);
         }
+        if (cn.hutool.core.util.StrUtil.isNotBlank(keyword)) {
+            wrapper.like(Review::getContent, keyword);
+        }
+        wrapper.orderByDesc(Review::getCreateTime);
+        IPage<Review> result = this.page(reviewPage, wrapper);
+        return result.convert(this::convertToDTO);
+    }
+
+    @Override
+    public IPage<ReviewDTO> getUserReviews(Page<ReviewDTO> page, Long userId) {
+        Page<Review> reviewPage = new Page<>(page.getCurrent(), page.getSize());
+        LambdaQueryWrapper<Review> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Review::getUserId, userId);
         wrapper.orderByDesc(Review::getCreateTime);
         IPage<Review> result = this.page(reviewPage, wrapper);
         return result.convert(this::convertToDTO);
@@ -128,6 +141,7 @@ public class ReviewServiceImpl extends ServiceImpl<ReviewMapper, Review> impleme
         Page<Review> reviewPage = new Page<>(page.getCurrent(), page.getSize());
         LambdaQueryWrapper<Review> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Review::getOrderId, orderId);
+        wrapper.eq(Review::getStatus, 1);
 
         IPage<Review> result = this.page(reviewPage, wrapper);
         return result.convert(this::convertToDTO);

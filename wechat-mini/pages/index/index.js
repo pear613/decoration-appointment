@@ -14,17 +14,30 @@ Page({
   },
   onLoad: function() {
     var _this = this;
-    API.categoryAPI.getCategoryList().then(function(res) {
-      _this.setData({ categories: res.data });
-    });
+    this.loadCategories();
     API.merchantAPI.getMerchantList({ current: 1, size: 10, status: 1 }).then(function(res) {
       _this.setData({ merchants: res.data.records });
     });
   },
   onShow: function() {
     var _this = this;
+    this.loadCategories();
     API.merchantAPI.getMerchantList({ current: 1, size: 10, status: 1 }).then(function(res) {
       _this.setData({ merchants: res.data.records });
+    });
+  },
+  loadCategories: function() {
+    var _this = this;
+    API.categoryAPI.getCategoryList().then(function(res) {
+      var categories = res.data || [];
+      var selectedCategoryId = _this.data.selectedCategoryId;
+      var selectedExists = categories.some(function(item) {
+        return String(item.id) === String(selectedCategoryId);
+      });
+      _this.setData({
+        categories: categories,
+        selectedCategoryId: selectedExists ? selectedCategoryId : null
+      });
     });
   },
   onBudgetMinInput: function(e) {

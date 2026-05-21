@@ -10,6 +10,7 @@ public interface ConstructionNodeService extends IService<ConstructionNode> {
     ConstructionNodeDTO updateNode(Long id, ConstructionNodeDTO nodeDTO);
     ConstructionNodeDTO completeNode(Long id, ConstructionNodeDTO nodeDTO);
     ConstructionNodeDTO verifyNode(Long id);
+    ConstructionNodeDTO rejectNode(Long id, String rejectReason);
     List<ConstructionNodeDTO> getNodesByOrderId(Long orderId);
     void initDefaultNodes(Long orderId);
 }

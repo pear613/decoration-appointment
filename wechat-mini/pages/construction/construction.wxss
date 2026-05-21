@@ -61,6 +61,10 @@
   animation: pulse 1.5s infinite;
 }
 
+.dot.rejected {
+  background: #f44336;
+}
+
 .timeline-item.completed .dot {
   background: #52c41a;
 }
@@ -89,6 +93,7 @@
 .timeline-status.status-0 { color: #999; }
 .timeline-status.status-1 { color: #1890ff; }
 .timeline-status.status-2 { color: #52c41a; }
+.timeline-status.status-3 { color: #f44336; }
 
 .timeline-actions {
   margin-top: 16rpx;
@@ -138,6 +143,7 @@
 .detail-status.status-0 { color: #999; }
 .detail-status.status-1 { color: #1890ff; }
 .detail-status.status-2 { color: #52c41a; }
+.detail-status.status-3 { color: #f44336; }
 
 .detail-images {
   display: flex;
@@ -155,6 +161,15 @@
 .detail-remark {
   font-size: 26rpx;
   color: #666;
+  margin-bottom: 16rpx;
+}
+
+.reject-reason {
+  font-size: 26rpx;
+  color: #f44336;
+  background: #fff1f0;
+  border-radius: 8rpx;
+  padding: 14rpx;
   margin-bottom: 16rpx;
 }
 

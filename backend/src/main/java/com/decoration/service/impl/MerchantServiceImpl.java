@@ -25,7 +25,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Comparator;
+import java.util.ArrayList;
 
 @Service
 public class MerchantServiceImpl extends ServiceImpl<MerchantMapper, Merchant> implements MerchantService {
@@ -96,6 +96,7 @@ public class MerchantServiceImpl extends ServiceImpl<MerchantMapper, Merchant> i
     }
 
     @Override
+    @Cacheable(value = "merchant", key = "'list:' + #page.current + ':' + #page.size + ':' + #status + ':' + #keyword", unless = "#result == null")
     public IPage<MerchantDTO> getMerchantList(Page<MerchantDTO> page, Integer status, String keyword) {
         Page<Merchant> merchantPage = new Page<>(page.getCurrent(), page.getSize());
         LambdaQueryWrapper<Merchant> wrapper = new LambdaQueryWrapper<>();
@@ -112,19 +113,87 @@ public class MerchantServiceImpl extends ServiceImpl<MerchantMapper, Merchant> i
         
         IPage<Merchant> result = this.page(merchantPage, wrapper);
 
-        List<MerchantDTO> records = result.getRecords().stream().map(merchant -> {
-            User user = userMapper.selectById(merchant.getUserId());
-            MerchantDTO dto = convertToDTO(merchant, user);
-            if (user != null) {
-                dto.setUserName(user.getNickname());
-            }
-            calculateMerchantStats(dto, merchant.getId());
-            return dto;
-        }).sorted(Comparator.comparingDouble(this::calculateSortScore).reversed()).collect(java.util.stream.Collectors.toList());
+        List<MerchantDTO> records = new ArrayList<>();
+        for (Merchant merchant : result.getRecords()) {
+            MerchantDTO dto = convertToDTO(merchant, null);
+            dto.setRating(5.0);
+            dto.setReviewCount(0);
+            dto.setOrderCount(0);
+            dto.setAvgPrice(0.0);
+            records.add(dto);
+        }
 
         Page<MerchantDTO> dtoPage = new Page<>(result.getCurrent(), result.getSize(), result.getTotal());
         dtoPage.setRecords(records);
         return dtoPage;
+    }
+
+    @Override
+    @Transactional
+    @CacheEvict(value = "merchant", allEntries = true)
+    public MerchantDTO createMerchant(MerchantDTO merchantDTO) {
+        if (merchantDTO == null || merchantDTO.getUserId() == null) {
+            throw new IllegalArgumentException("请选择所属用户");
+        }
+        if (StrUtil.isBlank(merchantDTO.getMerchantName())) {
+            throw new IllegalArgumentException("请输入商家名称");
+        }
+        User user = userMapper.selectById(merchantDTO.getUserId());
+        if (user == null) {
+            throw new IllegalArgumentException("所属用户不存在");
+        }
+
+        Merchant merchant = new Merchant();
+        BeanUtil.copyProperties(merchantDTO, merchant);
+        merchant.setStatus(merchantDTO.getStatus() == null ? 1 : merchantDTO.getStatus());
+        this.save(merchant);
+
+        if (merchant.getStatus() == 1) {
+            user.setRole(2);
+            userMapper.updateById(user);
+        }
+        return convertToDTO(merchant, user);
+    }
+
+    @Override
+    @CacheEvict(value = "merchant", allEntries = true)
+    public MerchantDTO updateMerchant(Long id, MerchantDTO merchantDTO) {
+        Merchant merchant = this.getById(id);
+        if (merchant == null) {
+            throw new IllegalArgumentException("商家不存在");
+        }
+        copyEditableFields(merchant, merchantDTO, true);
+        this.updateById(merchant);
+        User user = userMapper.selectById(merchant.getUserId());
+        return convertToDTO(merchant, user);
+    }
+
+    @Override
+    @CacheEvict(value = "merchant", allEntries = true)
+    public MerchantDTO updateMyMerchant(Long userId, MerchantDTO merchantDTO) {
+        LambdaQueryWrapper<Merchant> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Merchant::getUserId, userId);
+        Merchant merchant = this.getOne(wrapper);
+        if (merchant == null) {
+            throw new IllegalArgumentException("商家不存在");
+        }
+        copyEditableFields(merchant, merchantDTO, false);
+        this.updateById(merchant);
+        User user = userMapper.selectById(userId);
+        return convertToDTO(merchant, user);
+    }
+
+    private void copyEditableFields(Merchant merchant, MerchantDTO merchantDTO, boolean includeAdminFields) {
+        if (StrUtil.isNotBlank(merchantDTO.getMerchantName())) merchant.setMerchantName(merchantDTO.getMerchantName());
+        if (StrUtil.isNotBlank(merchantDTO.getPhone())) merchant.setPhone(merchantDTO.getPhone());
+        if (StrUtil.isNotBlank(merchantDTO.getLicenseNo())) merchant.setLicenseNo(merchantDTO.getLicenseNo());
+        if (StrUtil.isNotBlank(merchantDTO.getLicenseImg())) merchant.setLicenseImg(merchantDTO.getLicenseImg());
+        if (StrUtil.isNotBlank(merchantDTO.getQualificationImgs())) merchant.setQualificationImgs(merchantDTO.getQualificationImgs());
+        if (merchantDTO.getYears() != null) merchant.setYears(merchantDTO.getYears());
+        if (StrUtil.isNotBlank(merchantDTO.getBusinessScope())) merchant.setBusinessScope(merchantDTO.getBusinessScope());
+        if (StrUtil.isNotBlank(merchantDTO.getServiceArea())) merchant.setServiceArea(merchantDTO.getServiceArea());
+        if (StrUtil.isNotBlank(merchantDTO.getDescription())) merchant.setDescription(merchantDTO.getDescription());
+        if (includeAdminFields && merchantDTO.getStatus() != null) merchant.setStatus(merchantDTO.getStatus());
     }
 
     private double calculateSortScore(MerchantDTO dto) {
@@ -170,16 +239,24 @@ public class MerchantServiceImpl extends ServiceImpl<MerchantMapper, Merchant> i
     }
 
     @Override
-    @CacheEvict(value = "merchant", key = "#id")
+    @CacheEvict(value = "merchant", allEntries = true)
     public void audit(Long id, Integer status, String rejectReason) {
         Merchant merchant = this.getById(id);
         if (merchant == null) {
             throw new IllegalArgumentException("商家不存在");
         }
+        if (status == null || (status != 1 && status != 2)) {
+            throw new IllegalArgumentException("审核状态不正确");
+        }
+        if (status == 2 && StrUtil.isBlank(rejectReason)) {
+            throw new IllegalArgumentException("请填写驳回原因");
+        }
         
         merchant.setStatus(status);
         if (status == 2) {
             merchant.setRejectReason(rejectReason);
+        } else {
+            merchant.setRejectReason(null);
         }
         
         this.updateById(merchant);
@@ -190,6 +267,31 @@ public class MerchantServiceImpl extends ServiceImpl<MerchantMapper, Merchant> i
                 user.setRole(2);
                 userMapper.updateById(user);
             }
+        }
+    }
+
+    @Override
+    @Transactional
+    @CacheEvict(value = "merchant", allEntries = true)
+    public void deleteMerchant(Long id) {
+        Merchant merchant = this.getById(id);
+        if (merchant == null) {
+            throw new IllegalArgumentException("商家不存在");
+        }
+
+        Long activeOrderCount = appointmentOrderMapper.selectCount(new LambdaQueryWrapper<AppointmentOrder>()
+                .eq(AppointmentOrder::getMerchantId, id)
+                .in(AppointmentOrder::getStatus, 0, 1, 2));
+        if (activeOrderCount != null && activeOrderCount > 0) {
+            throw new IllegalArgumentException("该商家还有未完成订单，不能删除");
+        }
+
+        this.removeById(id);
+
+        User user = userMapper.selectById(merchant.getUserId());
+        if (user != null && user.getRole() != null && user.getRole() == 2) {
+            user.setRole(1);
+            userMapper.updateById(user);
         }
     }
 

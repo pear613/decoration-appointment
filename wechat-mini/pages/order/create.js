@@ -38,6 +38,7 @@ Page({
     this.setData({ contactPhone: userInfo.phone || '', useRegisterPhone: true });
   },
   onShow() {
+    this.loadCategories();
     this.loadAddresses();
   },
   loadMerchants() {

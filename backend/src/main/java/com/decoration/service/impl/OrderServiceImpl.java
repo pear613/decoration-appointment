@@ -14,7 +14,9 @@ import com.decoration.entity.Merchant;
 import com.decoration.entity.User;
 import com.decoration.mapper.AppointmentOrderMapper;
 import com.decoration.mapper.CategoryMapper;
+import com.decoration.mapper.ConstructionNodeMapper;
 import com.decoration.mapper.MerchantMapper;
+import com.decoration.mapper.ReviewMapper;
 import com.decoration.mapper.UserMapper;
 import com.decoration.service.OrderService;
 import com.decoration.service.impl.ConstructionNodeServiceImpl;
@@ -39,6 +41,12 @@ public class OrderServiceImpl extends ServiceImpl<AppointmentOrderMapper, Appoin
 
     @Autowired
     private ConstructionNodeServiceImpl constructionNodeService;
+
+    @Autowired
+    private ConstructionNodeMapper constructionNodeMapper;
+
+    @Autowired
+    private ReviewMapper reviewMapper;
 
     @Override
     @Transactional
@@ -172,6 +180,24 @@ public class OrderServiceImpl extends ServiceImpl<AppointmentOrderMapper, Appoin
     }
 
     @Override
+    public IPage<OrderDTO> getAdminOrders(Page<OrderDTO> page, Integer status, String keyword) {
+        Page<AppointmentOrder> orderPage = new Page<>(page.getCurrent(), page.getSize());
+        LambdaQueryWrapper<AppointmentOrder> wrapper = new LambdaQueryWrapper<>();
+        if (status != null) {
+            wrapper.eq(AppointmentOrder::getStatus, status);
+        }
+        if (cn.hutool.core.util.StrUtil.isNotBlank(keyword)) {
+            wrapper.and(w -> w.like(AppointmentOrder::getOrderNo, keyword)
+                    .or().like(AppointmentOrder::getHouseAddress, keyword)
+                    .or().like(AppointmentOrder::getContactPhone, keyword)
+                    .or().like(AppointmentOrder::getRemark, keyword));
+        }
+        wrapper.orderByDesc(AppointmentOrder::getCreateTime);
+        IPage<AppointmentOrder> result = this.page(orderPage, wrapper);
+        return result.convert(this::convertToDTO);
+    }
+
+    @Override
     public OrderDTO acceptOrder(Long orderId, Long merchantId) {
         AppointmentOrder order = this.getById(orderId);
         if (order == null) {
@@ -227,6 +253,21 @@ public class OrderServiceImpl extends ServiceImpl<AppointmentOrderMapper, Appoin
         this.updateById(order);
         
         return getOrderDetail(orderId);
+    }
+
+    @Override
+    @Transactional
+    public void deleteAdminOrder(Long orderId) {
+        AppointmentOrder order = this.getById(orderId);
+        if (order == null) {
+            throw new IllegalArgumentException("订单不存在");
+        }
+        if (order.getStatus() == null || (order.getStatus() != 3 && order.getStatus() != 4)) {
+            throw new IllegalArgumentException("只能删除已完成或已取消的老订单");
+        }
+        constructionNodeMapper.delete(new LambdaQueryWrapper<com.decoration.entity.ConstructionNode>().eq(com.decoration.entity.ConstructionNode::getOrderId, orderId));
+        reviewMapper.delete(new LambdaQueryWrapper<com.decoration.entity.Review>().eq(com.decoration.entity.Review::getOrderId, orderId));
+        this.removeById(orderId);
     }
 
     private OrderDTO getOrderDetail(Long orderId) {

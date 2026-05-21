@@ -8,6 +8,7 @@ import com.decoration.mapper.*;
 import com.decoration.service.StatsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -33,6 +34,9 @@ public class StatsServiceImpl implements StatsService {
 
     @Autowired
     private CategoryMapper categoryMapper;
+
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
 
     @Override
     @Cacheable(value = "stats", key = "'overview'", unless = "#result == null")
@@ -61,25 +65,15 @@ public class StatsServiceImpl implements StatsService {
         LocalDateTime start = startDate != null ? LocalDate.parse(startDate).atStartOfDay() : LocalDate.now().minusDays(30).atStartOfDay();
         LocalDateTime end = endDate != null ? LocalDate.parse(endDate).atTime(23, 59, 59) : LocalDateTime.now();
 
-        LambdaQueryWrapper<AppointmentOrder> wrapper = new LambdaQueryWrapper<>();
-        wrapper.between(AppointmentOrder::getCreateTime, start, end);
-        List<AppointmentOrder> orders = orderMapper.selectList(wrapper);
-
-        Map<String, Long> grouped = orders.stream()
-                .collect(Collectors.groupingBy(
-                        order -> order.getCreateTime().toLocalDate().format(DateTimeFormatter.ofPattern("MM-dd")),
-                        Collectors.counting()
-                ));
-
-        return grouped.entrySet().stream()
-                .map(e -> {
-                    StatsItemDTO item = new StatsItemDTO();
-                    item.setName(e.getKey());
-                    item.setValue(e.getValue());
-                    return item;
-                })
-                .sorted(Comparator.comparing(StatsItemDTO::getName))
-                .collect(Collectors.toList());
+        String sql = "SELECT DATE_FORMAT(create_time, '%m-%d') AS name, COUNT(*) AS value "
+                + "FROM appointment_order WHERE create_time BETWEEN ? AND ? "
+                + "GROUP BY DATE_FORMAT(create_time, '%m-%d') ORDER BY name";
+        return jdbcTemplate.query(sql, (rs, rowNum) -> {
+            StatsItemDTO item = new StatsItemDTO();
+            item.setName(rs.getString("name"));
+            item.setValue(rs.getLong("value"));
+            return item;
+        }, start, end);
     }
 
     @Override
@@ -105,20 +99,15 @@ public class StatsServiceImpl implements StatsService {
 
     @Override
     public List<StatsItemDTO> getOrderStatsByCategory() {
-        LambdaQueryWrapper<AppointmentOrder> wrapper = new LambdaQueryWrapper<>();
-        List<AppointmentOrder> orders = orderMapper.selectList(wrapper);
-
-        return orders.stream()
-                .collect(Collectors.groupingBy(AppointmentOrder::getCategoryId, Collectors.counting()))
-                .entrySet().stream()
-                .map(e -> {
-                    StatsItemDTO item = new StatsItemDTO();
-                    Category category = categoryMapper.selectById(e.getKey());
-                    item.setName(category != null ? category.getCategoryName() : "未知");
-                    item.setValue(e.getValue());
-                    return item;
-                })
-                .collect(Collectors.toList());
+        String sql = "SELECT COALESCE(c.category_name, '未知') AS name, COUNT(o.id) AS value "
+                + "FROM appointment_order o LEFT JOIN category c ON o.category_id = c.id "
+                + "GROUP BY COALESCE(c.category_name, '未知') ORDER BY value DESC";
+        return jdbcTemplate.query(sql, (rs, rowNum) -> {
+            StatsItemDTO item = new StatsItemDTO();
+            item.setName(rs.getString("name"));
+            item.setValue(rs.getLong("value"));
+            return item;
+        });
     }
 
     @Override

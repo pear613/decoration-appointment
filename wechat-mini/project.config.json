@@ -5,6 +5,8 @@
     "minified": false,
     "uglifyFileName": false,
     "enhance": false,
+    "ignoreDevUnusedFiles": false,
+    "ignoreUploadUnusedFiles": false,
     "packNpmRelationList": [],
     "useCompilerPlugins": false
   },

@@ -70,15 +70,38 @@ Page({
   rejectAudit(e) {
     const id = e.currentTarget.dataset.id;
     wx.showModal({
-      title: '提示',
-      content: '确定拒绝该商家入驻申请？',
+      title: '拒绝入驻',
+      editable: true,
+      placeholderText: '请输入拒绝原因',
       success: (res) => {
         if (res.confirm) {
-          API.merchantAPI.audit(id, 2, '不符合入驻条件').then(() => {
+          const reason = (res.content || '').trim();
+          if (!reason) {
+            wx.showToast({ title: '请填写拒绝原因', icon: 'none' });
+            return;
+          }
+          API.merchantAPI.audit(id, 2, reason).then(() => {
             wx.showToast({ title: '已拒绝' });
             this.loadMerchants();
           }).catch(err => {
             wx.showToast({ title: err.message || '操作失败', icon: 'none' });
+          });
+        }
+      }
+    });
+  },
+  deleteMerchant(e) {
+    const id = e.currentTarget.dataset.id;
+    wx.showModal({
+      title: '彻底删除商家',
+      content: '删除后该商家将从后台移除，确认继续？',
+      success: (res) => {
+        if (res.confirm) {
+          API.merchantAPI.deleteMerchant(id).then(() => {
+            wx.showToast({ title: '已删除' });
+            this.loadMerchants();
+          }).catch(err => {
+            wx.showToast({ title: err.message || '删除失败', icon: 'none' });
           });
         }
       }

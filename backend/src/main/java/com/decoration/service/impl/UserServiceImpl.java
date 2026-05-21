@@ -186,6 +186,63 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     }
 
     @Override
+    public UserDTO createUser(UserDTO userDTO) {
+        if (userDTO == null) {
+            throw new IllegalArgumentException("用户信息不能为空");
+        }
+        if (StrUtil.isBlank(userDTO.getNickname())) {
+            throw new IllegalArgumentException("请输入用户昵称");
+        }
+        if (StrUtil.isNotBlank(userDTO.getPhone())) {
+            LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+            wrapper.eq(User::getPhone, userDTO.getPhone());
+            if (this.count(wrapper) > 0) {
+                throw new IllegalArgumentException("手机号已存在");
+            }
+        }
+
+        User user = new User();
+        user.setOpenid(StrUtil.isNotBlank(userDTO.getOpenid()) ? userDTO.getOpenid() : "admin_" + System.currentTimeMillis());
+        user.setNickname(userDTO.getNickname());
+        user.setAvatar(userDTO.getAvatar());
+        user.setPhone(userDTO.getPhone());
+        user.setPassword(StrUtil.isNotBlank(userDTO.getPassword()) ? userDTO.getPassword() : "123456");
+        user.setRole(normalizeRole(userDTO.getRole()));
+        user.setStatus(userDTO.getStatus() == null ? 1 : userDTO.getStatus());
+        this.save(user);
+        return convertToDTO(user);
+    }
+
+    @Override
+    @CacheEvict(value = "user", key = "#userId")
+    public UserDTO updateUserByAdmin(Long userId, UserDTO userDTO) {
+        User user = this.getById(userId);
+        if (user == null) {
+            throw new IllegalArgumentException("用户不存在");
+        }
+        if (StrUtil.isNotBlank(userDTO.getNickname())) {
+            user.setNickname(userDTO.getNickname());
+        }
+        if (StrUtil.isNotBlank(userDTO.getAvatar())) {
+            user.setAvatar(userDTO.getAvatar());
+        }
+        if (StrUtil.isNotBlank(userDTO.getPhone())) {
+            user.setPhone(userDTO.getPhone());
+        }
+        if (StrUtil.isNotBlank(userDTO.getPassword())) {
+            user.setPassword(userDTO.getPassword());
+        }
+        if (userDTO.getRole() != null) {
+            user.setRole(normalizeRole(userDTO.getRole()));
+        }
+        if (userDTO.getStatus() != null) {
+            user.setStatus(userDTO.getStatus());
+        }
+        this.updateById(user);
+        return convertToDTO(user);
+    }
+
+    @Override
     @CacheEvict(value = "user", key = "#userId")
     public UserDTO updateUserRole(Long userId, Integer role) {
         User user = this.getById(userId);
@@ -198,12 +255,25 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     }
 
     @Override
-    public PageResult<UserDTO> getUserList(Integer current, Integer size, Integer role) {
+    @CacheEvict(value = "user", key = "#userId")
+    public void deleteUser(Long userId) {
+        User user = this.getById(userId);
+        if (user == null) {
+            throw new IllegalArgumentException("用户不存在");
+        }
+        this.removeById(userId);
+    }
+
+    @Override
+    public PageResult<UserDTO> getUserList(Integer current, Integer size, Integer role, String keyword) {
         Page<User> page = new Page<>(current, size);
         LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
         wrapper.orderByDesc(User::getCreateTime);
         if (role != null) {
             wrapper.eq(User::getRole, role);
+        }
+        if (StrUtil.isNotBlank(keyword)) {
+            wrapper.and(w -> w.like(User::getNickname, keyword).or().like(User::getPhone, keyword));
         }
         IPage<User> pageResult = this.page(page, wrapper);
         List<UserDTO> records = pageResult.getRecords().stream()

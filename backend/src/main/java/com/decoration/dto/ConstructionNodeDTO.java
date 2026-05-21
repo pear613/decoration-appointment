@@ -15,6 +15,7 @@ public class ConstructionNodeDTO {
     private List<String> images;
     private String imagesJson;
     private String remark;
+    private String rejectReason;
     private LocalDateTime createTime;
     private LocalDateTime updateTime;
     private LocalDateTime verifyTime;
@@ -41,6 +42,8 @@ public class ConstructionNodeDTO {
     public void setImagesJson(String imagesJson) { this.imagesJson = imagesJson; }
     public String getRemark() { return remark; }
     public void setRemark(String remark) { this.remark = remark; }
+    public String getRejectReason() { return rejectReason; }
+    public void setRejectReason(String rejectReason) { this.rejectReason = rejectReason; }
     public LocalDateTime getCreateTime() { return createTime; }
     public void setCreateTime(LocalDateTime createTime) { this.createTime = createTime; }
     public LocalDateTime getUpdateTime() { return updateTime; }
